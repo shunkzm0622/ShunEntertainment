@@ -98,6 +98,10 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
     private func openPlayer(seed: [String: String]? = nil) {
         do {
             var html = try String(contentsOf: entry, encoding: .utf8)
+            let rollbackButton = """
+            <button class="btn" type="button" onclick="if(confirm('\(activeBuild > bundledBuild ? "Khôi phục giao diện trước và dừng phát?" : "Mở GitHub để tải, ký và cài lại IPA trước?")')) window.webkit.messageHandlers.checkUpdate.postMessage('rollback')">Về phiên bản trước</button>
+            """
+            html = html.replacingOccurrences(of: "<p id=\"updateStatus\"", with: rollbackButton + "<p id=\"updateStatus\"")
             let channels = try Data(contentsOf: entry.deletingLastPathComponent().appendingPathComponent("channels.js"))
             html = html.replacingOccurrences(of: "<script src=\"channels.js\"></script>",
                 with: "<script src=\"data:text/javascript;base64,\(channels.base64EncodedString())\"></script>")
@@ -211,6 +215,7 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
         try update.native.write(to: stage.appendingPathComponent("native-id.txt"), atomically: true, encoding: .utf8)
         if fm.fileExists(atPath: dir.path) { try fm.removeItem(at: dir) }
         try fm.moveItem(at: stage, to: dir)
+        UserDefaults.standard.set(activeBuild, forKey: "previousWebBuild")
         UserDefaults.standard.set(update.build, forKey: "webBuild")
         restoreWebUpdate()
         openPlayer()
@@ -242,7 +247,7 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
     }
 
     @MainActor
-    private func checkForUpdate() async {
+    private func checkForUpdate(rollback: Bool = false) async {
         guard !updating else { return }
         updating = true
         defer { updating = false }
@@ -251,6 +256,39 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
                                     arguments: ["text": text], in: nil, in: .page, completionHandler: nil)
         }
         do {
+            if rollback {
+                if activeBuild > bundledBuild {
+                    let defaults = UserDefaults.standard
+                    let target = defaults.integer(forKey: "previousWebBuild")
+                    guard target >= bundledBuild, target < activeBuild,
+                          let bundled = Bundle.main.url(forResource: "index", withExtension: "html", subdirectory: "Web") else {
+                        status("Không có bản giao diện trước tương thích.")
+                        return
+                    }
+                    let old = activeBuild
+                    defaults.set(target, forKey: "webBuild")
+                    entry = bundled
+                    restoreWebUpdate()
+                    guard activeBuild == target else {
+                        defaults.set(old, forKey: "webBuild")
+                        restoreWebUpdate()
+                        status("Không đọc được bản trước.")
+                        return
+                    }
+                    defaults.set(bundledBuild, forKey: "previousWebBuild")
+                    stopFallback()
+                    openPlayer()
+                    return
+                }
+                status("Đang tìm bản IPA trước…")
+                guard let url = try await previousIPARelease() else {
+                    status("Chưa có bản IPA trước cho ứng dụng này.")
+                    return
+                }
+                status("Tải IPA, ký và cài lại để về bản trước.")
+                UIApplication.shared.open(url)
+                return
+            }
             status("Đang kiểm tra GitHub…")
             let endpoint = URL(string: "https://api.github.com/repos/shunkzm0622/Streamhub/releases?per_page=100")!
             let (data, response) = try await URLSession.shared.data(for: URLRequest(url: endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
@@ -297,7 +335,8 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
         }
         if message.name == "checkUpdate", message.frameInfo.isMainFrame,
            message.frameInfo.request.url == playerURL, web.url == playerURL {
-            Task { await checkForUpdate() }
+            let rollback = (message.body as? String) == "rollback"
+            Task { await checkForUpdate(rollback: rollback) }
             return
         }
         guard message.name == "exportChannels", message.frameInfo.isMainFrame,
@@ -330,4 +369,33 @@ extension PlayerController: KSPlayerLayerDelegate {
     }
     func player(layer: KSPlayerLayer, currentTime: TimeInterval, totalTime: TimeInterval) {}
     func player(layer: KSPlayerLayer, bufferedCount: Int, consumeTime: TimeInterval) {}
+}
+
+private func previousIPARelease() async throws -> URL? {
+    struct Item: Decodable {
+        struct Asset: Decodable { let name: String }
+        let tag_name: String
+        let draft: Bool
+        let prerelease: Bool
+        let assets: [Asset]
+    }
+    let prefix = "ios-build-"
+    let installed = Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0
+    var best = 0
+    var page = 1
+    while true {
+        let url = URL(string: "https://api.github.com/repos/shunkzm0622/Streamhub/releases?per_page=100&page=\(page)")!
+        let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 20))
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        let items = try JSONDecoder().decode([Item].self, from: data)
+        for item in items where !item.draft && !item.prerelease && item.tag_name.hasPrefix(prefix) {
+            guard let number = Int(item.tag_name.dropFirst(prefix.count)), number < installed, number > best,
+                  item.assets.contains(where: { $0.name == "ShunEntertainment-unsigned.ipa" }) else { continue }
+            best = number
+        }
+        if items.count < 100 { break }
+        page += 1
+    }
+    guard best > 0 else { return nil }
+    return URL(string: "https://github.com/shunkzm0622/Streamhub/releases/tag/\(prefix)\(best)")
 }
