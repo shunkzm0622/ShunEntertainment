@@ -240,6 +240,22 @@ struct Television: View {
                     auraAction
                     Toggle("Chỉ hiện yêu thích", isOn: $onlyFavorites)
                     Button("Traffic Camera") { camera = true }
+                    Button("Về phiên bản trước") {
+                        Task { @MainActor in
+                            guard !checking else { return }
+                            checking = true
+                            defer { checking = false }
+                            message = "Đang tìm bản IPA trước…"
+                            do {
+                                guard let url = try await previousIPARelease() else {
+                                    message = "Chưa có bản IPA trước cho ứng dụng này."
+                                    return
+                                }
+                                message = "Tải IPA từ GitHub, ký và cài lại để về bản trước."
+                                openExternalURL(url)
+                            } catch { message = "Không tìm được IPA. " + error.localizedDescription }
+                        }
+                    }.disabled(checking)
                     Button(latestIPA == nil ? "Kiểm tra cập nhật ứng dụng" : "Tải Build \(latestBuild)") {
                         if latestIPA != nil { showUpdate = true } else { Task { await checkUpdate(manual: true) } }
                     }.disabled(checking)
@@ -396,4 +412,33 @@ private struct StationTile: View {
              .accessibilityLabel((favorite ? "Bỏ yêu thích " : "Yêu thích ") + station.name)
         }
     }
+}
+
+private func previousIPARelease() async throws -> URL? {
+    struct Item: Decodable {
+        struct Asset: Decodable { let name: String }
+        let tag_name: String
+        let draft: Bool
+        let prerelease: Bool
+        let assets: [Asset]
+    }
+    let prefix = "ios-native-"
+    let installed = Int(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "") ?? 0
+    var best = 0
+    var page = 1
+    while true {
+        let url = URL(string: "https://api.github.com/repos/shunkzm0622/Streamhub/releases?per_page=100&page=\(page)")!
+        let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 20))
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
+        let items = try JSONDecoder().decode([Item].self, from: data)
+        for item in items where !item.draft && !item.prerelease && item.tag_name.hasPrefix(prefix) {
+            guard let number = Int(item.tag_name.dropFirst(prefix.count)), number < installed, number > best,
+                  item.assets.contains(where: { $0.name == "ShunNative-unsigned.ipa" }) else { continue }
+            best = number
+        }
+        if items.count < 100 { break }
+        page += 1
+    }
+    guard best > 0 else { return nil }
+    return URL(string: "https://github.com/shunkzm0622/Streamhub/releases/tag/\(prefix)\(best)")
 }
