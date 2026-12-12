@@ -286,7 +286,7 @@ final class PlayerController: UIViewController, WKUIDelegate, WKNavigationDelega
                     return
                 }
                 status("Tải IPA, ký và cài lại để về bản trước.")
-                UIApplication.shared.open(url)
+                _ = await UIApplication.shared.open(url)
                 return
             }
             status("Đang kiểm tra GitHub…")
