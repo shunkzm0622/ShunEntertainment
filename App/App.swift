@@ -3,6 +3,24 @@ import AVKit
 import KSPlayer
 import WebKit
 
+
+private enum ShunTheme {
+    static let ink = Color(red: 0.075, green: 0.145, blue: 0.29)
+    static let blue = Color(red: 0.08, green: 0.33, blue: 0.92)
+    static let muted = Color(red: 0.32, green: 0.42, blue: 0.55)
+    static let soft = Color(red: 0.90, green: 0.94, blue: 1)
+    static let primary = LinearGradient(colors: [Color(red: 0.22, green: 0.55, blue: 1), blue], startPoint: .topLeading, endPoint: .bottomTrailing)
+
+    static var background: some View {
+        ZStack {
+            Color(red: 0.93, green: 0.96, blue: 1)
+            RadialGradient(colors: [Color(red: 0.81, green: 0.89, blue: 1), .clear], center: .topTrailing, startRadius: 0, endRadius: 430)
+            RadialGradient(colors: [Color(red: 0.92, green: 0.87, blue: 1), .clear], center: .leading, startRadius: 0, endRadius: 430)
+            RadialGradient(colors: [Color(red: 1, green: 0.89, blue: 0.81), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 360)
+        }.ignoresSafeArea()
+    }
+}
+
 struct Station: Decodable, Identifiable {
     struct Server: Decodable { let name: String; let url: String }
     let id: String
@@ -17,7 +35,7 @@ struct ShunNativeApp: App {
     init() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
     }
-    var body: some Scene { WindowGroup { Television().preferredColorScheme(.dark) } }
+    var body: some Scene { WindowGroup { Television().preferredColorScheme(.light) } }
 }
 
 @MainActor
@@ -221,9 +239,55 @@ struct Television: View {
             if manual { message = "Đã áp dụng cấu hình giao diện." }
         } catch { if manual { message = "Chưa cập nhật được giao diện. " + error.localizedDescription } }
     }
+    private func selectLibrary(group newGroup: String = "", favorites newFavorites: Bool = false) {
+        if group != newGroup || onlyFavorites != newFavorites { query = "" }
+        group = newGroup
+        onlyFavorites = newFavorites
+    }
+
+    private func navPill(_ title: String, icon: String, selected: Bool, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 4) {
+                Image(systemName: icon).font(.system(size: 19, weight: .semibold))
+                Text(title).font(.caption2.weight(.semibold)).lineLimit(1)
+            }.frame(maxWidth: .infinity).frame(height: 53)
+             .foregroundStyle(selected ? Color.white : ShunTheme.muted)
+             .background {
+                if selected { Capsule().fill(ShunTheme.primary) }
+                else { Capsule().fill(Color.clear) }
+             }
+        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+    }
+
+    private var bottomNavigation: some View {
+        HStack(spacing: 4) {
+            navPill("TV", icon: "tv", selected: group != footballGroup && !onlyFavorites) { selectLibrary() }
+            navPill("Bóng đá", icon: "soccerball", selected: group == footballGroup && !onlyFavorites) { selectLibrary(group: footballGroup) }
+            navPill("Yêu thích", icon: "heart", selected: onlyFavorites) { selectLibrary(favorites: true) }
+            navPill("Camera", icon: "video", selected: false) { camera = true }
+        }.padding(5).background(Color.white.opacity(0.94), in: Capsule())
+          .overlay(Capsule().strokeBorder(Color.white, lineWidth: 1))
+          .shadow(color: ShunTheme.blue.opacity(0.09), radius: 12, y: 5)
+          .padding(.horizontal, 16).padding(.top, 5).padding(.bottom, 5)
+    }
+
+    private var brandHeader: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "play.fill").font(.system(size: 18, weight: .bold))
+                .foregroundStyle(.white).frame(width: 42, height: 42)
+                .background(ShunTheme.primary, in: RoundedRectangle(cornerRadius: 14))
+                .shadow(color: ShunTheme.blue.opacity(0.22), radius: 8, y: 4)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("Shun Entertainment").font(.title3.weight(.heavy)).foregroundStyle(ShunTheme.ink)
+                Text("TV · Bóng đá · Camera").font(.caption).foregroundStyle(ShunTheme.muted)
+            }
+            Spacer()
+        }.padding(.horizontal, 16).padding(.vertical, 8)
+    }
+
     @ViewBuilder private var browser: some View {
             HStack(spacing:8) {
-                Text(playback.station?.name ?? "Shun Entertainment").font(.headline).lineLimit(1)
+                Text(playback.station?.name ?? "Danh sách kênh").font(.headline).lineLimit(1)
                 Spacer(minLength:0)
                 if let current = playback.station, current.servers.count > 1 {
                     Menu {
@@ -262,7 +326,7 @@ struct Television: View {
                     Button("Cập nhật giao diện") { Task { await refreshStyle(manual: true) } }
                     Button("Cập nhật danh sách") { Task { await refresh() } }
                 } label: { Image(systemName:latestIPA == nil ? "ellipsis.circle" : "arrow.down.circle.fill").frame(width:38,height:44).controlChip() }
-            }.padding(.horizontal,10).padding(.vertical,6).background(Color(red:0.06,green:0.10,blue:0.16))
+            }.padding(8).foregroundStyle(ShunTheme.ink).shunGlass(radius: 18).padding(.horizontal, 12).padding(.top, 8)
             HStack {
                 Image(systemName:"magnifyingglass")
                 TextField("Tìm tên kênh, nhóm…",text:$query)
@@ -271,9 +335,15 @@ struct Television: View {
                     ForEach(Set(catalog.map(\.group)).union([footballGroup]).sorted(),id:\.self) { item in Button(item) { group = item } }
                 } label: { Label(group.isEmpty ? "Danh mục" : group,systemImage:"line.3.horizontal.decrease.circle").lineLimit(1) }
                 Button { Task { await refresh() } } label: { Image(systemName:"arrow.clockwise").frame(width:36,height:44).controlChip() }.accessibilityLabel("Tải lại danh sách")
-            }.padding(.horizontal,10).padding(.vertical,4)
+            }.padding(8).foregroundStyle(ShunTheme.ink).shunGlass(radius: 18).padding(.horizontal, 12).padding(.vertical, 6)
             let saved = favorites
             ScrollView {
+                if visible.isEmpty {
+                    VStack(spacing: 8) {
+                        Image(systemName: onlyFavorites ? "heart" : "tv").font(.title2).foregroundStyle(ShunTheme.blue)
+                        Text(onlyFavorites ? "Chưa có kênh yêu thích" : "Không tìm thấy kênh").font(.subheadline.weight(.semibold))
+                    }.foregroundStyle(ShunTheme.muted).frame(maxWidth: .infinity).padding(24).shunGlass(radius: 20).padding(12)
+                }
                 LazyVGrid(columns: style.layout == "list" ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: CGFloat(style.thumbnailWidth)), spacing: 12)], spacing: 16) {
                     ForEach(visible) { station in
                         StationTile(style: style, station: station, favorite: saved.contains(station.id),
@@ -304,25 +374,44 @@ struct Television: View {
         GeometryReader { geometry in
           let landscape = geometry.size.width > geometry.size.height
           VStack(spacing: 0) {
+            if !fullscreen { brandHeader }
             ZStack {
                 Color.black
+                if playback.station == nil {
+                    LinearGradient(colors: [Color(red: 0.14, green: 0.27, blue: 0.45), Color(red: 0.035, green: 0.075, blue: 0.16)], startPoint: .topLeading, endPoint: .bottomTrailing)
+                }
                 if let layer = playback.layer { VideoSurface(layer: layer).id(ObjectIdentifier(layer)) }
                 if !playback.status.isEmpty || playback.station == nil {
-                    Text(playback.station == nil ? "Chọn kênh để xem" : playback.status).font(.caption).padding(8).background(.black.opacity(0.7)).allowsHitTesting(false)
+                    VStack(spacing: 10) {
+                        if playback.station == nil {
+                            Image(systemName: "play.fill").font(.title2.weight(.semibold))
+                                .frame(width: 58, height: 58)
+                                .background(Color.white.opacity(0.13), in: RoundedRectangle(cornerRadius: 18))
+                        }
+                        Text(playback.station == nil ? "Chọn kênh để xem" : playback.status).font(.subheadline.weight(.semibold))
+                    }.foregroundStyle(.white).padding(12).allowsHitTesting(false)
                 }
-            }.frame(maxWidth:.infinity).frame(height: fullscreen ? geometry.size.height : min(geometry.size.width * 9/16, geometry.size.height * 0.52))
+            }.frame(maxWidth:.infinity).frame(height: fullscreen ? geometry.size.height : min(max(0, geometry.size.width - 24) * 9/16, geometry.size.height * 0.48))
             .overlay(alignment:.topTrailing) {
                 if playback.station != nil {
                     Button { fullscreen.toggle() } label: {
                         Image(systemName: fullscreen ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right").frame(width:44,height:44).background(.black.opacity(0.65), in: Circle())
-                    }.accessibilityLabel(fullscreen ? "Thoát toàn màn hình" : "Toàn màn hình").padding(8)
+                    }.foregroundStyle(.white).accessibilityLabel(fullscreen ? "Thoát toàn màn hình" : "Toàn màn hình").padding(8)
                 }
             }
-            if !fullscreen { browser }
+            .clipShape(RoundedRectangle(cornerRadius: fullscreen ? 0 : 23))
+            .padding(.horizontal, fullscreen ? 0 : 12)
+            if !fullscreen {
+                browser
+                bottomNavigation
+            }
           }.onChange(of: landscape) { fullscreen = $0 && playback.station != nil }
            .onChange(of: playback.station?.id) { _ in if landscape { fullscreen = playback.station != nil } }
 
-        }.statusBarHidden(fullscreen).background(Color.black.ignoresSafeArea()).background(Color(red:0.035,green:0.055,blue:0.10)).tint(.mint).sheet(isPresented:$camera) {
+        }.statusBarHidden(fullscreen).background {
+            if fullscreen { Color.black.ignoresSafeArea() }
+            else { ShunTheme.background }
+        }.foregroundStyle(ShunTheme.ink).tint(ShunTheme.blue).sheet(isPresented:$camera) {
             NavigationStack { TrafficCamera().navigationTitle("Traffic Camera").navigationBarTitleDisplayMode(.inline).toolbar { Button("Đóng") { camera = false } } }
         }.task { await updateFootballSchedule() }.task {
             do {
@@ -342,9 +431,14 @@ struct Television: View {
 
 private extension View {
     func controlChip() -> some View {
-        self.foregroundStyle(.white)
-            .background(Color(red:0.10,green:0.16,blue:0.24), in: RoundedRectangle(cornerRadius:10))
-            .overlay(RoundedRectangle(cornerRadius:10).strokeBorder(Color.white.opacity(0.16)))
+        self.foregroundStyle(ShunTheme.blue)
+            .background(ShunTheme.soft, in: RoundedRectangle(cornerRadius: 13))
+    }
+
+    func shunGlass(radius: CGFloat) -> some View {
+        self.background(Color.white.opacity(0.78), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(Color.white, lineWidth: 1).allowsHitTesting(false))
+            .shadow(color: ShunTheme.blue.opacity(0.055), radius: 8, y: 3)
     }
 }
 
@@ -382,31 +476,31 @@ private struct StationTile: View {
                 let row = style.layout == "list"
                 let layout = row ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
                 layout {
-                    shape.fill(Color(red: 0.13, green: 0.19, blue: 0.26))
+                    shape.fill(ShunTheme.soft)
                         .aspectRatio(1.7, contentMode: .fit)
                         .overlay {
                             AsyncImage(url: logoURL) { phase in
                                 if let image = phase.image {
                                     image.resizable().scaledToFit().padding(14)
                                 } else {
-                                    Image(systemName: "tv").font(.title).foregroundStyle(.secondary)
+                                    Image(systemName: "tv").font(.title).foregroundStyle(ShunTheme.muted)
                                 }
                             }
                         }
                         .clipShape(shape)
-                        .overlay { shape.strokeBorder(playing ? Color.mint : Color.white.opacity(0.12), lineWidth: playing ? 2 : 1) }
+                        .overlay { shape.strokeBorder(playing ? ShunTheme.blue : Color.white, lineWidth: playing ? 2 : 1) }
                     .frame(width: row ? CGFloat(style.thumbnailWidth) : nil)
                     VStack(alignment:.leading,spacing:4) {
-                    Text(station.name).font(.subheadline.weight(.semibold)).lineLimit(2, reservesSpace: true)
-                    Text(station.group).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                    Text(station.name).font(.subheadline.weight(.semibold)).foregroundStyle(ShunTheme.ink).lineLimit(2, reservesSpace: true)
+                    Text(station.group).font(.caption).foregroundStyle(ShunTheme.muted).lineLimit(1)
                     }
-                }.frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                }.padding(8).frame(maxWidth: .infinity, alignment: .leading).shunGlass(radius: CGFloat(style.cornerRadius)).contentShape(Rectangle())
             }.buttonStyle(.plain)
             Button(action: toggleFavorite) {
                 Image(systemName: favorite ? "heart.fill" : "heart")
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(favorite ? Color.pink : Color.white)
-                    .frame(width: 30, height: 30).background(.black.opacity(0.72), in: Circle())
+                    .foregroundStyle(favorite ? Color.pink : ShunTheme.blue)
+                    .frame(width: 30, height: 30).background(Color.white.opacity(0.92), in: Circle())
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }.buttonStyle(.plain)
              .accessibilityLabel((favorite ? "Bỏ yêu thích " : "Yêu thích ") + station.name)
