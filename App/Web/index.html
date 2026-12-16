@@ -6,6 +6,27 @@
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#0a1020" />
   <title>Shun Entertainment • IPTV & Camera</title>
+<script>
+    (() => {
+      let mode = 'light';
+      try { if (localStorage.getItem('shunEntertainment.appearance.v1') === 'dark') mode = 'dark'; } catch {}
+      document.documentElement.dataset.theme = mode;
+      document.querySelector('meta[name="theme-color"]').content = mode === 'dark' ? '#091224' : '#eef6ff';
+      document.querySelector('meta[name="color-scheme"]').content = mode;
+      document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.theme-switch button');
+        const apply = (theme) => {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#091224' : '#eef6ff';
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+          buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === theme)));
+          try { localStorage.setItem('shunEntertainment.appearance.v1', theme); } catch {}
+        };
+        buttons.forEach(button => button.addEventListener('click', () => apply(button.dataset.mode)));
+        apply(mode);
+      });
+    })();
+  </script>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf0ff;background:#090e1b;font-synthesis:none;--surface:#101828;--line:#263449;--muted:#94a4bb;--accent:#6ee6dd;--purple:#9b90ff}
     *{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:radial-gradient(circle at 88% -15%,#223250 0,#090e1b 44%);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--accent)}
@@ -56,11 +77,60 @@
 }
 #auraLink{display:flex;min-height:44px;margin:6px 8px 12px;background:#15343d;color:#97f3e4;border-color:#29716e}
 #auraLink[hidden]{display:none!important}
+/* Shun Home appearance; keep iOS player geometry and native bridge. */
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;--ink:#13254a;--paper:#f2f6ff;--surface:#fff;--line:#dbe6f6;--muted:#526884;--accent:#1554eb;--soft:#e5efff;--hover:#d9e9ff;--selected:#e8f2ff;--card:#fff;--field:#f2f6fc;--shadow:0 4px 16px #49659c12;background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"]{color-scheme:dark;--ink:#edf3ff;--paper:#091224;--surface:#132038;--line:#2b3d58;--muted:#a9bad3;--accent:#8ab7ff;--soft:#203553;--hover:#283f61;--selected:#203d61;--card:#15253e;--field:#0d1a2e;--shadow:0 4px 16px #0002}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-size:14px}
+.pinned,.panel,#options,#options .option-title,.modal{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.pinned{box-shadow:var(--shadow)}
+.stage{background:radial-gradient(ellipse at 50% 18%,#284774,#111f3e 60%,#0a1328)}
+.now{border-bottom:1px solid var(--line);gap:5px;padding:7px 9px}
+.now strong{font-size:14px;color:var(--ink);white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.btn,.btn-soft,.tab{background:var(--soft);color:var(--accent);border:1px solid var(--line);border-radius:12px;font-weight:650}
+.btn:hover,.tab:hover{filter:none;background:var(--hover)}
+.btn-primary,.tab.active{background:linear-gradient(145deg,#398bff,#1554eb);color:white;border-color:transparent}
+.btn-danger{background:#fde9ef;color:#a72e4b;border-color:#efd6df}
+:root[data-theme="dark"] .btn-danger{background:#422539;color:#ffc4d1;border-color:#734052}
+.now .btn{padding:7px 9px}
+.tools{padding:8px 9px 5px;gap:6px}
+.search,.mobile-category,.field-input,.field-area{background:var(--field);border-color:var(--line);color:var(--ink);border-radius:12px}
+.search input{color:var(--ink)}.search input::placeholder,.field-input::placeholder,.field-area::placeholder{color:var(--muted)}
+.quick-nav{display:flex;gap:5px;align-items:center;padding:5px 9px 9px;flex:none}
+.quick-nav .view-filter,.theme-switch button{border:0;background:transparent;color:var(--muted);font-weight:700;border-radius:20px;min-height:34px;padding:6px 10px;white-space:nowrap;font-size:12px}
+.quick-nav .view-filter[aria-pressed="true"],.theme-switch button[aria-pressed="true"]{background:linear-gradient(145deg,#398bff,#1554eb);color:white;box-shadow:0 2px 6px #1554eb22}
+.theme-switch{display:flex;margin-left:auto;flex:none;gap:2px;padding:2px;border:1px solid var(--line);border-radius:24px;background:var(--field)}
+.theme-switch button{padding:4px 8px;min-height:30px;font-size:16px;line-height:1}
+@media(max-width:360px){.quick-nav{gap:2px;padding-inline:6px}.quick-nav .view-filter{padding-inline:7px}.theme-switch button{padding-inline:6px}}
+.channels-grid{padding:2px 9px 12px;gap:7px;background:var(--paper)}
+.channel{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:11px;box-shadow:var(--shadow);color:var(--ink)}
+.channel:hover,.channel.selected{background:var(--selected);border-color:var(--accent);box-shadow:none}
+.channel-name{font-size:14px;color:var(--ink)}
+.channel-group,.source-meta,.helper,.footer-note,.modal-lead,.modal-foot small,.play-source,.play-group,#mediaInfo dt{color:var(--muted)}
+.star{color:var(--muted);min-width:30px;min-height:30px}.star.lit{color:#d89924}
+.channel-preview{border-radius:9px;background:#142039}
+.channel.match-card{display:grid;grid-template-columns:64px minmax(0,1fr) 32px;gap:8px 12px;padding:13px 14px}
+.match-card .channel-data{grid-column:1/-1;grid-row:1;min-width:0}
+.match-card .channel-name{font-size:17px;font-weight:800;line-height:1.42;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;display:block}
+.match-card .channel-group{white-space:normal;overflow-wrap:anywhere;margin-top:6px;font-size:12px}
+.match-card .channel-preview{grid-column:1;grid-row:2;width:64px;flex:none}
+.match-card .star{grid-column:3;grid-row:2;align-self:center}
+.match-heading{font-weight:800;font-size:15px;color:var(--ink);padding:2px 10px 8px}
+.logo-mark,.camera-mark{background:linear-gradient(145deg,#398bff,#1554eb);color:white}
+.logo-name,.traffic-brand,.source-row .source-name,.empty-list strong{color:var(--ink)}
+.traffic-brand:hover,.traffic-brand[aria-expanded="true"]{background:var(--soft);border-color:var(--line)}
+.logo-sub,.empty-list{color:var(--muted)}.empty-list,.source-row,.modal-foot{border-color:var(--line)}
+#options{box-shadow:0 14px 40px #0004;padding:12px}
+#options .option-title{border-bottom:1px solid var(--line)}
+#options #checkUpdate{width:calc(100% - 16px);margin:8px}
+#updateStatus{color:var(--muted)}
+.file-zone{background:var(--soft);border-color:var(--accent)}.file-zone.drag{background:var(--hover)}
+#serverLock,#serverLockControl input,.source-toggle input{accent-color:var(--accent)}
 </style></head>
 <body>
 <div class="app">
   <main class="workspace">
-    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><label id="serverLockControl" class="btn" hidden><input type="checkbox" id="serverLock" aria-label="Giữ server"></label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><a class="btn" id="auraLink" hidden href="https://auraflix.vip/tv-flix" target="_blank" rel="noopener noreferrer">Mở AuraFlix ↗</a><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
+    <div id="iptvView" class="watch"><section class="pinned"><div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><h2>Chọn kênh để xem</h2></div><div class="stage-error" id="stageError" hidden></div></div><div class="now"><strong id="playerName">Shun Entertainment</strong><label id="serverControl" class="btn" hidden><span aria-hidden="true">Server ▾</span><select id="serverSelect" aria-label="Chọn server"></select></label><label id="serverLockControl" class="btn" hidden><input type="checkbox" id="serverLock" aria-label="Giữ server"></label><button id="pip" class="btn" disabled aria-label="Thu nhỏ video Picture-in-Picture">▣ PiP</button><button id="openOptions" class="btn" aria-label="Mở tuỳ chọn">•••</button></div></section><section class="panel"><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label><select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select><button type="button" class="btn btn-soft btn-sm" id="refreshCatalog" aria-label="Tải lại danh sách kênh từ GitHub">↻ Refresh</button></div><nav class="quick-nav" aria-label="Danh mục nhanh"><button type="button" class="view-filter" data-view-filter="all">TV</button><button type="button" class="view-filter" data-view-filter="group:Bóng đá trực tiếp">⚽ Bóng đá</button><button type="button" class="view-filter" data-view-filter="favorites">☆ Yêu thích</button><div class="theme-switch" role="group" aria-label="Chế độ giao diện"><button type="button" data-mode="light" aria-label="Light mode" title="Light mode">☀</button><button type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">☾</button></div></nav><div class="match-heading" id="matchHeading" hidden>Danh sách trận đấu</div><span id="resultCount" hidden></span><div class="channels-grid" id="channelsList"></div></section></div><dialog id="options"><div class="option-title"><strong>Tuỳ chọn</strong><button id="closeOptions" class="btn">Đóng</button></div><a class="btn" id="auraLink" hidden href="https://auraflix.vip/tv-flix" target="_blank" rel="noopener noreferrer">Mở AuraFlix ↗</a><button class="btn" id="checkUpdate">Cập nhật ứng dụng</button><p id="updateStatus" role="status"></p>
       <div class="brand-links">
       <div class="logo"><div class="logo-mark">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">IPTV & CAMERA PLAYER</div></div></div>
       <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button></div>
@@ -209,6 +279,8 @@ function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replac
   function option(value,label,parent=library){const o=document.createElement('option');o.value=value;o.textContent=label;parent.append(o);}option('all','Tất cả kênh ('+cnt.all+')');option('favorites','☆ Yêu thích ('+cnt.favorites+')');option('signal','Signal');option('no-signal','No signal');updateSignalCount();
   for(const [name,n] of groups()){const id='group:'+name;option(id,name+' ('+n+')',categories);}
   if(![...sel.options].some(o=>o.value===filter))filter='all';sel.value=filter;
+  document.querySelectorAll('[data-view-filter]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.viewFilter===filter)));
+  $('matchHeading').hidden=filter!=='group:'+footballGroup;
   $('sourceSummary').textContent= sources.length?`${sources.filter(source => source.enabled !== false).length}/${sources.length} nguồn đang bật · ${channels.length.toLocaleString('vi-VN')} kênh`:'Chưa có playlist. Hãy thêm nguồn để bắt đầu.';
 }
 // Results last for the lifetime of this page, including changes of filter or source.
@@ -383,7 +455,7 @@ function renderList(){previewTiles.clear();const q=query.trim().toLocaleLowerCas
   if(q)result=result.filter(c=>(c.name+' '+c.group+' '+c.sourceName).toLocaleLowerCase('vi').includes(q));
   $('resultCount').textContent=result.length.toLocaleString('vi-VN');const list=$('channelsList');list.replaceChildren();
   if(!result.length){const empty=document.createElement('div');empty.className='empty-list';const h=document.createElement('strong');h.textContent=channels.length?'Không tìm thấy kênh phù hợp':'Thư viện còn trống';const p=document.createElement('div');p.textContent=channels.length?'Hãy thử nhóm khác hoặc thay đổi từ khóa tìm kiếm.':'Nhấn “＋ Thêm nguồn” để nhập M3U, JSON hoặc link stream.';if(filter==='signal'){h.textContent='Chưa tìm thấy kênh có tín hiệu phù hợp';p.textContent='Kênh lấy được hình sẽ xuất hiện ở đây.';}if(filter==='no-signal'){h.textContent='Chưa tìm thấy kênh No signal phù hợp';p.textContent='Các kênh không lấy được hình trong lần kiểm tra đầu sẽ xuất hiện ở đây.';}if(sources.length && sources.every(source => source.enabled === false)){h.textContent='Tất cả nguồn phát đang tắt';p.textContent='Mở Quản lý nguồn phát để bật lại nguồn bạn muốn xem.';}empty.append(h,p);list.append(empty);return;}
-  const fragment=document.createDocumentFragment();for(const c of result.slice(0,1200)){const card=document.createElement('div');card.className='channel'+(active?.key===c.key?' selected':'');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','Phát '+c.name);
+  const fragment=document.createDocumentFragment();for(const c of result.slice(0,1200)){const card=document.createElement('div');card.className='channel'+(c.group===footballGroup?' match-card':'')+(active?.key===c.key?' selected':'');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','Phát '+c.name);
     const data=document.createElement('div');data.className='channel-data';const title=document.createElement('div');title.className='channel-name';title.textContent=c.name;title.title=c.name;const group=document.createElement('div');group.className='channel-group';group.textContent=c.group+' · '+c.sourceName;data.append(title,group);
     const star=document.createElement('button');star.type='button';star.className='star'+(favorites.has(c.url)?' lit':'');star.textContent=favorites.has(c.url)?'★':'☆';star.title='Thêm / bỏ yêu thích';star.setAttribute('aria-label','Yêu thích '+c.name);star.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(c.url);});card.append(channelThumbnail(c),data,star);card.addEventListener('click',()=>playChannel(c));card.addEventListener('keydown',e=>{if(e.target!==card)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();playChannel(c);}});fragment.append(card);
   }list.appendChild(fragment);if(result.length>1200){const note=document.createElement('div');note.className='footer-note';note.textContent=`Đang hiển thị 1.200 / ${result.length.toLocaleString('vi-VN')} kênh. Sử dụng tìm kiếm để lọc các kênh còn lại.`;list.append(note);}
@@ -731,6 +803,7 @@ $('importUrlBtn').addEventListener('click',()=>busy($('importUrlBtn'),(async()=>
 $('importPasteBtn').addEventListener('click',()=>{try{const text=$('pasteContent').value;if(!text.trim())throw Error('Chưa có nội dung để nhập.');const items=parseContent(text);addSource($('pasteLabel').value||'Danh sách dán',items);$('pasteContent').value='';modal(false);}catch(e){showToast(e.message,'err');}});
 async function processFile(file){if(!file)return;try{if(file.size>20*1024*1024)throw Error('File quá lớn (>20 MB). Hãy chia playlist thành nhiều phần nhỏ hơn.');const text=await file.text();const items=parseContent(text);addSource(file.name,items);modal(false);}catch(e){showToast(e.message,'err');}}
 $('dropZone').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(f)processFile(f);e.target.value='';});for(const target of [$('dropZone'),document.body]){target.addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files')){e.preventDefault();$('dropZone').classList.add('drag');}});target.addEventListener('dragleave',()=>$('dropZone').classList.remove('drag'));target.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();$('dropZone').classList.remove('drag');processFile(e.dataTransfer.files[0]);}});}
+document.querySelectorAll('[data-view-filter]').forEach(button=>button.addEventListener('click',()=>chooseFilter(button.dataset.viewFilter)));
 $('searchInput').addEventListener('input',e=>{query=e.target.value;renderList();});$('mobileCategory').addEventListener('change',e=>chooseFilter(e.target.value));
 $('showDemo').addEventListener('click',()=>{const existing=sources.find(s=>s.origin==='streamhub:demo');if(existing){if(existing.enabled===false){modal(true);showToast('Bật nguồn Demo HLS để phát kênh mẫu.');return;}const item=channels.find(c=>c.sourceId===existing.id);if(item)playChannel(item);return;}const src=addSource('Demo HLS',[channelObj({name:'Big Buck Bunny • Demo HLS',url:DEMO,group:'Demo / Kiểm tra'})],{origin:'streamhub:demo'});const item=channels.find(c=>c.sourceId===src.id);if(item)playChannel(item);});
 $('exportBtn').addEventListener('click',()=>{if(!channels.length){showToast('Chưa có kênh nào để xuất.','warn');return;}const data=channels.map(({name,url,group,logo,kind})=>({name,url,group,logo,kind}));window.webkit.messageHandlers.exportChannels.postMessage(JSON.stringify({channels:data},null,2));});
