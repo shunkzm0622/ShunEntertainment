@@ -2,10 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#0a1020" />
-  <title>Shun Entertainment • IPTV & Camera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#eef6ff" />
+  <title>Shun Entertainment</title>
   <style>
     :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#eaf0ff;background:#090e1b;font-synthesis:none;--surface:#101828;--line:#263449;--muted:#94a4bb;--accent:#6ee6dd;--purple:#9b90ff}
     *{box-sizing:border-box}html,body{min-height:100%;margin:0}body{background:radial-gradient(circle at 88% -15%,#223250 0,#090e1b 44%);font-size:14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--accent)}
@@ -72,24 +72,195 @@
     #relayChoices input{flex:none;accent-color:#67dfd7}
     #relayCount{font-size:12px;color:#adc1d9;margin-left:6px}
     #relayOutput[hidden]{display:none}
+  
+/* Shun Home-inspired design system. Player stays cinematic; UI uses daylight glass. */
+:root{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;
+  color:#13254a;background:#eef6ff;color-scheme:light;
+  --surface:#ffffffb8;--line:#d9e5f6;--muted:#526884;--accent:#1554eb;--purple:#785bd1;
+  --blue:#1554eb;--ink:#13254a;--soft:#e5efff;--shadow:0 12px 32px #49659c12;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:12px;scroll-padding-bottom:100px}
+body{font-size:16px;background:radial-gradient(ellipse at 90% 5%,#d0e3ff,transparent 52%),radial-gradient(ellipse at 5% 50%,#ebdfff,transparent 58%),radial-gradient(ellipse at 80% 95%,#ffe2ce,transparent 55%),#eef6ff fixed;min-height:100dvh}
+button,input,select,textarea{font:inherit}button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #398bff;outline-offset:3px}
+a{color:var(--blue)}
+.app{display:block}
+.workspace{max-width:1440px;width:100%;padding:24px 32px 48px}
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;min-height:0;margin:0 0 24px;padding:0;border:0}
+.topbar .logo{gap:12px;padding:0;min-width:0}
+.logo-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#59a9ff,#1756e8);color:#fff;box-shadow:0 8px 18px #1761ce33;font-size:22px;flex:none}
+.logo-name{font-size:24px;letter-spacing:-.9px;color:var(--ink);line-height:1.15}
+.logo-sub{font-size:12px;letter-spacing:0;color:var(--muted);font-weight:500;margin-top:4px}
+.top-actions{justify-content:flex-end;gap:8px}.top-actions:has(#manageSources[hidden]){display:none}
+.btn{border:1px solid transparent;background:#e5efff;color:#1553c4;border-radius:14px;padding:11px 15px;font-size:14px;font-weight:650;min-height:40px;box-shadow:none;transition:background .15s,transform .15s}
+.btn:hover{filter:none;background:#d8e8ff}.btn:active{transform:scale(.98)}
+.btn-primary,.btn-primary:hover{background:linear-gradient(145deg,#398bff,#1554eb);color:white;box-shadow:0 5px 12px #1259ff29}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-soft{background:#e5efff;border-color:transparent;color:#1553c4}
+.btn-danger{color:#a72e4b;background:#fff0f3;border-color:#efd6df}
+.btn-sm{padding:9px 12px;font-size:13px;min-height:36px}
+.btn-icon{width:40px;height:40px;min-height:40px;font-size:21px}
+button:disabled{opacity:.44}
+.view-nav{grid-column:1/-1;display:flex;justify-self:center;align-items:center;gap:4px;padding:6px;max-width:100%;background:#ffffffb8;border:1px solid #fff;box-shadow:var(--shadow);backdrop-filter:blur(20px);border-radius:40px}
+.view-nav .nav-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;padding:11px 19px;border:0;border-radius:30px;color:#526884;background:transparent;font-weight:700;font-size:14px;white-space:nowrap;min-height:44px;transition:background .16s,color .16s}
+.nav-pill svg{width:20px;height:20px;flex:none}
+.view-nav .nav-pill:hover{background:#eaf2ff;color:#1553c4}
+.view-nav .nav-pill[aria-current="page"]{background:linear-gradient(150deg,#398bff,#1554eb);color:white;box-shadow:0 5px 12px #1259ff29}
+.content{grid-template-columns:minmax(0,1fr) minmax(345px,405px);align-items:start;gap:22px;margin:0;max-width:none}
+.content>section:first-child{min-width:0}
+.section-title{font-size:17px;font-weight:800;letter-spacing:-.3px;text-transform:none;color:var(--ink);margin:0 0 14px;gap:10px}
+.live-dot{width:8px;height:8px;background:#54ae82;box-shadow:0 0 0 4px #54ae8220}
+.player-card,.panel{background:var(--surface);border:1px solid #fff;border-radius:26px;box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+.player-card{overflow:hidden}
+.player-header{padding:16px 18px;border-color:#d7e4f1}
+.player-headtitle{gap:12px}
+.player-icon{background:linear-gradient(140deg,#e8f4ff,#dbe8ff);color:var(--blue);width:42px;height:42px;border-radius:14px;font-size:23px}
+.overline{color:#627895;font-size:11px;letter-spacing:.5px}
+.player-name{color:var(--ink);font-size:17px;font-weight:800;margin-top:3px;max-width:100%}
+.player-tag{background:#e5f5ec;color:#17654a;border:0;border-radius:30px;font-size:11px;font-weight:750;letter-spacing:0;padding:7px 12px}
+.stage{background:radial-gradient(ellipse at 50% 18%,#284774,#111f3e 60%,#0a1328);min-height:0;aspect-ratio:16/9;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 110% 105%,transparent 0 24px,#ffffff0d 25px,transparent 26px);pointer-events:none;z-index:-1}
+.stage video,.stage img{z-index:1}.stage-placeholder{color:#c4d4ed;max-width:440px;padding:22px}
+.stage-badge{width:74px;height:74px;border:1px solid #73a5f27a;border-radius:24px;background:linear-gradient(135deg,#4b90ed55,#61c4ff24);color:#fff;box-shadow:0 14px 40px #0004;font-size:35px}
+.stage-placeholder h2{font-size:clamp(17px,2.4vw,23px);font-weight:760;letter-spacing:-.5px;color:white;margin:0 0 8px}.stage-placeholder p{font-size:14px;line-height:1.55}
+.stage-error{z-index:5;font-size:14px}
+.player-actions{padding:14px 16px;gap:7px}
+.player-actions .btn{font-size:13px}
+#serverSelect{max-width:100%;width:auto;min-height:40px;border:1px solid #d3dff0;background:white;color:var(--ink);border-radius:14px;font-size:14px}
+#holdServer,.source-toggle input,#relayChoices input{accent-color:var(--blue);width:20px;height:20px}
+.play-info{margin:0 18px 15px;padding-top:13px;border-color:#d5e1f2;align-items:flex-start}
+.play-group{color:var(--ink);font-size:14px;font-weight:650;margin-bottom:6px;overflow-wrap:anywhere}
+.play-source{color:var(--muted);font-size:12px;max-width:100%}
+#playMode{color:var(--muted)!important;font-size:12px!important}
+#mediaInfo:not([hidden]){padding:0 18px 16px;gap:8px 18px}
+#mediaInfo dt{font-size:12px;color:var(--muted)}#mediaInfo dd{font-size:14px;color:var(--ink)}
+#auraLink{background:#e3ebff;color:#1553c4;border-color:transparent}
+.panel{padding:20px;min-width:0}
+.panel-head{gap:12px;margin-bottom:16px}
+.panel-head h2{font-size:20px;letter-spacing:-.6px}
+.panel-sub{font-size:14px;color:var(--muted);line-height:1.5;margin-top:5px}
+#resultCount{display:inline-flex;align-items:center;justify-content:center;color:#1554eb!important;background:#e5efff;border-radius:20px;padding:4px 9px;font-size:13px!important;vertical-align:2px}
+.panel-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.panel-controls .btn{font-size:12.5px;padding:8px 10px}
+.filter-label{color:#526884;font-size:13px;font-weight:650;margin:0 0 7px}
+.mobile-category,.search,.field-input,.field-area{color:var(--ink);background:#fff;border:1px solid #d5def0;border-radius:14px;min-height:44px;font-size:16px}
+.mobile-category{padding:10px 12px;margin:0 0 10px;max-width:none;width:100%}
+.search{height:46px;padding:0 12px;gap:9px;margin:0 0 12px;box-shadow:0 2px 4px #16315905}
+.search span{color:#647eaa;font-size:23px}
+.search input{color:var(--ink);font-size:16px}
+.search input::placeholder,.field-input::placeholder,.field-area::placeholder{color:#7186a0}
+.search:focus-within{box-shadow:0 0 0 3px #398bff30;border-color:#398bff}
+.search input:focus-visible{outline:none}
+.channels-grid{max-height:min(60dvh,590px);padding:2px 2px 6px;gap:8px;scrollbar-width:thin;scrollbar-color:#c2d4f0 transparent}
+.channel{border:1px solid #e0e9f8;background:#f7faffc9;border-radius:17px;padding:9px;gap:12px;min-height:76px;transition:background .15s,border-color .15s}
+.channel:hover{background:#edf4ff;border-color:#bdd7ff}
+.channel.selected{background:#dceaff;border-color:#77a8ff;box-shadow:inset 0 0 0 1px #b2d1ff}
+.channel-preview{flex:0 0 96px;width:96px;border-radius:12px;background:#e7effe;color:#536b93;font-size:11px;border:1px solid #dde7f7}
+.channel-preview img{background:#f0f5ff;padding:5px}
+.channel-preview .preview-badge{padding:1px;background:white}
+.channel-name{color:var(--ink);font-size:15px;font-weight:750;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.channel-group{font-size:12px;color:var(--muted);margin-top:5px}
+.star{color:#6a81a6;font-size:24px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;flex:none}
+.star:hover{color:#1554eb;background:#e5efff}.star.lit{color:#bf7b00;background:#fff1d9}
+.empty-list{border-color:#c8d9f2;background:#f7faffb0;color:var(--muted);border-radius:18px;padding:30px 15px;font-size:14px}.empty-list strong{color:var(--ink);font-size:16px}
+.footer-note{font-size:12px;line-height:1.55;color:#536884;margin-top:12px}.footer-note b{color:#405d85}
+.toast-area{right:20px;bottom:20px}.toast{background:#163159;border:1px solid #fff3;border-radius:18px;box-shadow:0 10px 25px #16315930;color:white;font-size:14px}.toast.warn{background:#8a4e18;color:white;border-color:#ffd9a5}.toast.err{background:#a7354a;color:white;border-color:#ffc3cf}
+.modal-bg{background:#0f234956;backdrop-filter:blur(7px);padding:20px 12px}
+.modal,#filmDetails,#filmAddons,#drmBox{background:#f4f7ff;color:var(--ink);border:1px solid #fff;box-shadow:0 20px 70px #16315925;border-radius:26px;padding:22px;color-scheme:light}
+.modal h2{color:var(--ink);letter-spacing:-.5px}.modal h3{color:var(--ink);font-size:16px}.modal-lead,.helper,.modal-foot small{color:var(--muted);font-size:13px;line-height:1.55}
+.tabs{gap:6px;background:#e5edfb;border-radius:22px;padding:5px;margin:20px 0 16px}
+.tab{color:var(--muted);background:transparent;border:0;border-radius:17px;padding:11px 5px;font-size:14px}
+.tab.active{color:white;background:linear-gradient(145deg,#398bff,#1554eb);box-shadow:0 5px 12px #1259ff29}
+.field-label{color:#526884;font-size:14px}.field-area{min-height:150px;font:14px ui-monospace,Consolas,monospace;line-height:1.55}
+.field-input:focus,.field-area:focus{border-color:#398bff}
+.file-zone{background:#e9f2ff;border:1px dashed #8faee1;border-radius:18px;color:var(--ink)}
+.file-zone.drag{background:#d5e7ff}
+.source-row,.modal-foot,.addon-row{border-color:#d5dfef}
+.source-row .source-name{font-size:14px;color:var(--ink)}.source-meta{font-size:12px;color:var(--muted)}
+#relayList{background:#e9f2ff;border:1px solid #d4e3f9;border-radius:17px}#relayList summary,#relayList a{color:#1554c4}
+#relayChoices label{border-color:#d5dfef}#relayCount{color:var(--muted)}
+#drmBox::backdrop,#filmDetails::backdrop,#filmAddons::backdrop{background:#0f234956;backdrop-filter:blur(6px)}
+#drmForm label,#drmForm small{color:var(--muted)}
+#drmForm input,#drmForm select{background:white;border:1px solid #d5def0;color:var(--ink);border-radius:14px}
+#drmNotice{color:#a7354a}
+#filmView .panel-head,#filmDetails .panel-head,#filmAddons .panel-head{flex-direction:row;align-items:center}
+.film-controls{gap:9px;margin:17px 0}.film-controls select{width:auto;max-width:100%;margin:0}
+.film-grid{grid-template-columns:repeat(auto-fill,minmax(154px,1fr));gap:14px}
+.film-card{background:#fff9;border:1px solid #e1e9f7;border-radius:19px;padding:8px;gap:7px;color:var(--ink);box-shadow:0 5px 12px #49659c0c;transition:transform .15s,border-color .15s}
+.film-card:hover{border-color:#81afff;transform:translateY(-2px)}
+.film-poster{border-radius:13px;background:#e3ebf9}
+.film-card strong{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.film-year,#filmStatus{font-size:13px;color:var(--muted)}
+#filmDescription{color:var(--ink)}
+#trafficView iframe{border-radius:24px;background:white;box-shadow:var(--shadow);height:calc(100dvh - 190px)}
+@media(max-width:1080px){.workspace{padding:20px 20px 36px}.content{grid-template-columns:minmax(0,1fr) minmax(310px,350px);gap:16px}.panel{padding:16px}.view-nav .nav-pill{padding:10px 15px}}
+@media(max-width:850px){
+ .workspace{padding:16px 15px calc(112px + env(safe-area-inset-bottom))}
+ .topbar{grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-bottom:20px;align-items:center}
+ .logo-mark{width:44px;height:44px;border-radius:14px}.logo-name{font-size:21px}.logo-sub{font-size:12px}
+ .top-actions{gap:6px}.top-actions .btn{padding:10px 12px;font-size:13px}
+ .content{grid-template-columns:minmax(0,1fr);gap:18px}
+ .view-nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(95%,520px);z-index:60;justify-content:space-between;background:#fffffff5;gap:2px;padding:5px;border-radius:28px}
+ .view-nav .nav-pill{flex:1 1 0;min-width:0;min-height:56px;flex-direction:column;gap:3px;padding:7px 4px;font-size:11px;border-radius:23px;line-height:1.1}
+ .nav-pill svg{width:21px;height:21px}
+ .section-title{font-size:16px;margin-bottom:10px}
+ .player-header{padding:13px 14px}
+ .panel{padding:15px}
+ .channels-grid{max-height:58dvh;overflow-y:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .channel-preview{flex:0 0 84px;width:84px}
+ .toast-area{bottom:calc(90px + env(safe-area-inset-bottom))}
+ .film-grid{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+ #trafficView iframe{height:calc(100dvh - 190px);border-radius:18px}
+}
+@media(max-width:545px){
+ .topbar{grid-template-columns:1fr;gap:12px}
+ .top-actions{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .top-actions .btn{font-size:13px}
+ .workspace{padding:14px 12px calc(108px + env(safe-area-inset-bottom))}
+ .logo-name{font-size:22px}.player-card,.panel{border-radius:22px}
+ .player-name{font-size:15px}.player-icon{width:38px;height:38px}
+ .stage-badge{width:52px;height:52px;margin-bottom:10px;border-radius:17px;font-size:26px}
+ .stage-placeholder{padding:14px}.stage-placeholder p{font-size:12px}
+ .player-actions{padding:10px 12px}.player-actions .btn{font-size:12px;padding:8px 10px}
+ .player-actions .spacer{display:none}
+ .play-info{margin:0 13px 13px}
+ .channels-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .channel{min-height:76px}
+ .channel-preview{flex-basis:98px;width:98px}
+ .channel-name{font-size:15px}
+ .panel-controls .btn{font-size:12px}
+ .film-controls select{width:calc(50% - 5px)}.film-controls .search{flex:1 1 150px}
+ #filmView .panel-head{gap:9px}.film-controls{gap:8px}
+ .modal,#filmDetails,#filmAddons,#drmBox{padding:16px;border-radius:22px}
+ .tab{font-size:12px}.modal-bg{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
   </style>
 </head>
 <body>
 <div class="app">
   <main class="workspace">
     <header class="topbar">
-      <div class="brand-links">
-      <div class="logo"><div class="logo-mark">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">IPTV & CAMERA PLAYER</div></div></div>
-      <button type="button" class="traffic-brand" id="trafficToggle" aria-controls="trafficView" aria-expanded="false"><span class="camera-mark" aria-hidden="true"></span><span id="trafficLabel">Traffic camera</span></button>
-      <button type="button" class="traffic-brand" id="filmToggle" aria-controls="filmView" aria-expanded="false">Phim &amp; Series</button></div>
-      <div class="top-actions"><button class="btn btn-soft" id="manageSources">Quản lý nguồn phát</button><button id="openImport" class="btn btn-primary">＋ Thêm nguồn</button></div>
+      <div class="logo"><div class="logo-mark" aria-hidden="true">▶</div><div><h1 class="logo-name">Shun Entertainment</h1><div class="logo-sub">TV · Phim · Camera</div></div></div>
+      <div class="top-actions"><button class="btn btn-soft" id="manageSources">Quản lý nguồn</button><button id="openImport" class="btn btn-primary">＋ Thêm nguồn</button></div>
+      <nav class="view-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-pill" id="tvToggle" aria-controls="iptvView" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="3"/><path d="M8 22h8M12 18v4"/></svg><span>TV</span></button>
+        <button type="button" class="nav-pill" id="footballToggle" aria-controls="iptvView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 5h-5L8 10l4-3V3m4 7 5-2m-6.5 7 3 4m-8-4-3 4M8 10 3 8"/></svg><span>Bóng đá</span></button>
+        <button type="button" class="nav-pill" id="filmToggle" aria-controls="filmView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16m10-16v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg><span>Phim</span></button>
+        <button type="button" class="nav-pill" id="favoritesToggle" aria-controls="iptvView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0 4.1-8.8 9.6-8.8 9.6S3.2 12.7 3.2 8.6a4.6 4.6 0 0 1 8.8-2.1 4.6 4.6 0 0 1 8.8 2.1Z"/></svg><span>Yêu thích</span></button>
+        <button type="button" class="nav-pill" id="trafficToggle" aria-controls="trafficView"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-4v12l-6-4"/></svg><span id="trafficLabel">Camera</span></button>
+      </nav>
     </header>
     <div class="content" id="iptvView">
       <section>
-        <div class="section-title"><span class="live-dot"></span> TRÌNH PHÁT</div>
+        <h2 class="section-title">Trình phát</h2>
         <article class="player-card">
           <div class="player-header"><div class="player-headtitle"><div class="player-icon">▷</div><div style="min-width:0"><div class="overline" id="playerCaption">SẴN SÀNG</div><div class="player-name" id="playerName">Chưa chọn kênh</div></div></div><div class="player-tag" id="playerTag">Shun Entertainment</div></div>
-          <div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><div class="stage-badge">▷</div><h2>Chọn một kênh để bắt đầu</h2><p>Thêm playlist M3U / JSON hoặc dán link stream. Chọn kênh trong thư viện để phát trực tiếp.</p></div><div class="stage-error" id="stageError" hidden></div></div>
+          <div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><div class="stage-badge">▷</div><h2>Chọn một kênh để bắt đầu</h2><p>Chọn kênh trong danh sách hoặc thêm nguồn phát của bạn.</p></div><div class="stage-error" id="stageError" hidden></div></div>
           <div class="player-actions"><a id="auraLink" class="btn btn-soft btn-sm" href="https://auraflix.vip/tv-flix" target="_blank" rel="noopener noreferrer" hidden>Mở AuraFlix ↗</a>
           <select id="serverSelect" aria-label="Chọn server" hidden></select>
           <label id="holdLabel" hidden title="Giữ server hiện tại"><input id="holdServer" type="checkbox" aria-label="Giữ server hiện tại"></label>
@@ -442,13 +613,14 @@ function groups(){const counts=new Map();channels.forEach(c=>counts.set(c.group,
 function serversFor(channel) { return channel.servers || [channel]; }
 function isFavorite(channel) { return serversFor(channel).some(server => favorites.has(server.url)); }
 function counts(){return{all:channels.length,favorites:channels.filter(isFavorite).length};}
-function chooseFilter(newFilter){if(newFilter!==filter){query='';$('searchInput').value='';}filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;if(window.innerWidth<790) document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});}
+function chooseFilter(newFilter, scroll=true){if(newFilter!==filter){query='';$('searchInput').value='';}filter=newFilter;renderNav();renderList();$('mobileCategory').value=filter;if(scroll&&window.innerWidth<850) document.querySelector('#iptvView .panel').scrollIntoView({behavior:'smooth',block:'start'});}
 function renderNav(){const cnt=counts();const sel=$('mobileCategory');sel.replaceChildren();
   const library = document.createElement('optgroup'); library.label = 'Thư viện';
   const categories = document.createElement('optgroup'); categories.label = 'Danh mục kênh'; sel.append(library,categories);
   function option(value,label,parent=library){const o=document.createElement('option');o.value=value;o.textContent=label;parent.append(o);}option('all','Tất cả kênh ('+cnt.all+')');option('favorites','☆ Yêu thích ('+cnt.favorites+')');option('signal','Signal');option('no-signal','No signal');updateSignalCount();
   for(const [name,n] of groups()){const id='group:'+name;option(id,name+' ('+n+')',categories);}
   if(![...sel.options].some(o=>o.value===filter))filter='all';sel.value=filter;
+  updateNavigation();
   $('sourceSummary').textContent= sources.length?`${sources.filter(source => source.enabled !== false).length}/${sources.length} nguồn đang bật · ${channels.length.toLocaleString('vi-VN')} kênh`:'Chưa có playlist. Hãy thêm nguồn để bắt đầu.';
 }
 // Results last for the lifetime of this page, including changes of filter or source.
@@ -1410,6 +1582,14 @@ $('filmSearchForm').addEventListener('submit', event => {
 $('filmType').addEventListener('change', loadFilms);
 $('filmSource').addEventListener('change', loadFilms);
 
+function updateNavigation() {
+  const current = !$('trafficView').hidden ? 'trafficToggle' : !$('filmView').hidden ? 'filmToggle' : filter === 'favorites' ? 'favoritesToggle' : filter === 'group:'+footballGroup ? 'footballToggle' : 'tvToggle';
+  for (const id of ['tvToggle','footballToggle','filmToggle','favoritesToggle','trafficToggle']) {
+    const button = $(id);
+    if (id === current) button.setAttribute('aria-current','page');
+    else button.removeAttribute('aria-current');
+  }
+}
 function switchView(view) {
   const iptv = view === 'iptv';
   const traffic = view === 'traffic';
@@ -1420,10 +1600,7 @@ function switchView(view) {
   $('openImport').hidden = !iptv;
   $('trafficView').hidden = !traffic;
   $('filmView').hidden = !film;
-  $('trafficToggle').setAttribute('aria-expanded', String(traffic));
-  $('trafficLabel').textContent = traffic ? '← Quay lại IPTV' : 'Traffic camera';
-  $('filmToggle').setAttribute('aria-expanded', String(film));
-  $('filmToggle').textContent = film ? '← Quay lại IPTV' : 'Phim & Series';
+  updateNavigation();
   if (traffic) {
     const frame = document.createElement('iframe');
     frame.title = 'Traffic.Camera.HCM – Danh sách và bản đồ';
@@ -1435,10 +1612,14 @@ function switchView(view) {
   }
   if (film && !filmLoaded) loadFilms();
   if (iptv) pumpPreviews();
+  else window.scrollTo({top:0,behavior:'instant'});
 }
 
-$('trafficToggle').addEventListener('click', () => switchView($('trafficView').hidden ? 'traffic' : 'iptv'));
-$('filmToggle').addEventListener('click', () => switchView($('filmView').hidden ? 'film' : 'iptv'));
+$('tvToggle').addEventListener('click', () => { switchView('iptv'); chooseFilter('all',false); window.scrollTo({top:0,behavior:'instant'}); });
+$('footballToggle').addEventListener('click', () => { switchView('iptv'); chooseFilter('group:'+footballGroup); });
+$('favoritesToggle').addEventListener('click', () => { switchView('iptv'); chooseFilter('favorites'); });
+$('trafficToggle').addEventListener('click', () => { if ($('trafficView').hidden) switchView('traffic'); });
+$('filmToggle').addEventListener('click', () => { if ($('filmView').hidden) switchView('film'); });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/dashjs@4/dist/dash.all.min.js" defer></script>
