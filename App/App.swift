@@ -153,7 +153,7 @@ struct Television: View {
             var best = installed
             var download: URL?
             while true {
-                let url = URL(string: "https://api.github.com/repos/shunkzm0622/Streamhub/releases?per_page=100&page=\(page)")!
+                let url = URL(string: "https://api.github.com/repos/shunkzm0622/ShunEntertainment/releases?per_page=100&page=\(page)")!
                 let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20))
                 guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
                 let releases = try JSONDecoder().decode([NativeRelease].self, from: data)
@@ -389,20 +389,28 @@ struct Television: View {
                         Text(onlyFavorites ? "Chưa có kênh yêu thích" : "Không tìm thấy kênh").font(.subheadline.weight(.semibold))
                     }.foregroundStyle(ShunTheme.muted).frame(maxWidth: .infinity).padding(24).shunGlass(radius: 20).padding(12)
                 }
-                LazyVGrid(columns: style.layout == "list" ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: CGFloat(style.thumbnailWidth)), spacing: 12)], spacing: 16) {
+                LazyVGrid(columns: (group == footballGroup || style.layout == "list") ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: CGFloat(style.thumbnailWidth)), spacing: 12)], spacing: 12) {
                     ForEach(visible) { station in
-                        StationTile(style: style, station: station, favorite: saved.contains(station.id),
-                                    playing: playback.station?.id == station.id,
-                                    play: { playback.tune(station) },
-                                    toggleFavorite: {
-                            var updated = favorites
-                            if !updated.insert(station.id).inserted { updated.remove(station.id) }
-                            if let data = try? JSONEncoder().encode(updated) { favoriteData = data }
-                        })
+                        if group == footballGroup {
+                            MatchTile(station: station, favorite: saved.contains(station.id),
+                                      playing: playback.station?.id == station.id,
+                                      play: { playback.tune(station) },
+                                      toggleFavorite: { toggleSavedStation(station) })
+                        } else {
+                            StationTile(style: style, station: station, favorite: saved.contains(station.id),
+                                        playing: playback.station?.id == station.id,
+                                        play: { playback.tune(station) },
+                                        toggleFavorite: { toggleSavedStation(station) })
+                        }
                     }
                 }.padding(12)
             }
 
+    }
+    private func toggleSavedStation(_ station: Station) {
+        var updated = favorites
+        if !updated.insert(station.id).inserted { updated.remove(station.id) }
+        if let data = try? JSONEncoder().encode(updated) { favoriteData = data }
     }
     private func refresh() async {
         do {
@@ -501,6 +509,56 @@ private struct ChannelStyle: Codable {
         return style
     }
 }
+
+private struct MatchTile: View {
+    let station: Station
+    let favorite: Bool
+    let playing: Bool
+    let play: () -> Void
+    let toggleFavorite: () -> Void
+
+    var body: some View {
+        ZStack(alignment: .bottomTrailing) {
+            Button(action: play) {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text(station.name)
+                        .font(.headline.weight(.semibold))
+                        .foregroundStyle(ShunTheme.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    HStack {
+                        Label("Bóng đá trực tiếp", systemImage: "soccerball")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(ShunTheme.muted)
+                        Spacer()
+                        if playing {
+                            Image(systemName: "play.circle.fill")
+                                .foregroundStyle(ShunTheme.blue)
+                        }
+                    }.frame(minHeight: 32).padding(.trailing, 46)
+                }
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .shunGlass(radius: 20)
+                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(playing ? ShunTheme.blue : Color.clear, lineWidth: 2).allowsHitTesting(false))
+                .contentShape(Rectangle())
+            }.buttonStyle(.plain).accessibilityLabel("Phát " + station.name)
+            Button(action: toggleFavorite) {
+                Image(systemName: favorite ? "heart.fill" : "heart")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(favorite ? Color.pink : ShunTheme.blue)
+                    .frame(width: 36, height: 36)
+                    .background(ShunTheme.soft, in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Rectangle())
+            }.buttonStyle(.plain)
+             .accessibilityLabel((favorite ? "Bỏ yêu thích " : "Yêu thích ") + station.name)
+             .padding(.trailing, 9).padding(.bottom, 9)
+        }
+    }
+}
+
 private struct StationTile: View {
     let style: ChannelStyle
     let station: Station
@@ -566,7 +624,7 @@ private func previousIPARelease() async throws -> URL? {
     var best = 0
     var page = 1
     while true {
-        let url = URL(string: "https://api.github.com/repos/shunkzm0622/Streamhub/releases?per_page=100&page=\(page)")!
+        let url = URL(string: "https://api.github.com/repos/shunkzm0622/ShunEntertainment/releases?per_page=100&page=\(page)")!
         let (data, response) = try await URLSession.shared.data(for: URLRequest(url: url, timeoutInterval: 20))
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         let items = try JSONDecoder().decode([Item].self, from: data)
@@ -579,5 +637,5 @@ private func previousIPARelease() async throws -> URL? {
         page += 1
     }
     guard best > 0 else { return nil }
-    return URL(string: "https://github.com/shunkzm0622/Streamhub/releases/tag/\(prefix)\(best)")
+    return URL(string: "https://github.com/shunkzm0622/ShunEntertainment/releases/tag/\(prefix)\(best)")
 }
