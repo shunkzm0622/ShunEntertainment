@@ -318,6 +318,28 @@ button:disabled{opacity:.44}
 @media(max-width:850px){[data-theme="dark"] .view-nav{background:#17243bf5}}
 @media(max-width:545px){.topbar .logo{gap:9px}.theme-switch{gap:1px;padding:3px}.theme-switch button{padding:6px 8px;min-width:35px}.theme-switch button span{display:none}.theme-switch button svg{width:19px;height:19px}.logo-name{font-size:clamp(18px,5vw,22px)}}
 
+  
+/* Football schedules carry a long match label: prioritise the full original name. */
+#iptvView.football-view{grid-template-columns:minmax(0,1.12fr) minmax(420px,.88fr)}
+#iptvView.football-view .channels-grid{max-height:min(65dvh,680px);grid-template-columns:minmax(0,1fr)}
+.channel.match-card{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ grid-template-areas:"data data" "preview favorite";align-items:center;
+ gap:8px 12px;min-height:110px;padding:14px 16px;text-align:left
+}
+.match-card .channel-data{grid-area:data;min-width:0;width:100%}
+.match-card .channel-name{
+ display:block;font-size:18px;font-weight:750;line-height:1.45;
+ white-space:normal;overflow:visible;text-overflow:clip;
+ overflow-wrap:anywhere;-webkit-line-clamp:unset;-webkit-box-orient:initial;
+}
+.match-card .channel-group{white-space:normal;overflow:visible;text-overflow:clip;font-size:13px;line-height:1.4;margin-top:6px}
+.match-card .channel-preview{grid-area:preview;width:76px;aspect-ratio:16/9;font-size:11px}
+.match-card .star{grid-area:favorite;justify-self:end;align-self:center;width:38px;height:38px}
+@media(max-width:1080px){#iptvView.football-view{grid-template-columns:minmax(0,1fr) minmax(355px,44%)}}
+@media(max-width:850px){#iptvView.football-view{grid-template-columns:minmax(0,1fr)}#iptvView.football-view .channels-grid{max-height:62dvh}}
+@media(max-width:545px){.channel.match-card{padding:12px 14px}.match-card .channel-name{font-size:17px}.match-card .channel-preview{width:70px}}
+
   </style>
 </head>
 <body>
@@ -349,7 +371,7 @@ button:disabled{opacity:.44}
         </article>
       </section>
       <section class="panel">
-        <div class="panel-head"><div><h2>Danh sách kênh <span id="resultCount" style="color:#7ee7db;font-size:13px;margin-left:4px">0</span></h2><div class="panel-sub" id="sourceSummary">Chưa có playlist. Hãy thêm nguồn để bắt đầu.</div></div><div class="panel-controls"><button class="btn btn-soft btn-sm" id="refreshCatalog">Cập nhật danh sách</button><button class="btn btn-soft btn-sm" id="reloadChannels" title="Kiểm tra lại các kênh No signal">↻ Reload kênh</button><button class="btn btn-soft btn-sm" id="showDemo">▷ Kênh demo</button><button class="btn btn-soft btn-sm" id="exportBtn" title="Xuất danh sách thành JSON">↓ JSON</button></div></div>
+        <div class="panel-head"><div><h2><span id="libraryHeading">Danh sách kênh</span> <span id="resultCount" style="color:#7ee7db;font-size:13px;margin-left:4px">0</span></h2><div class="panel-sub" id="sourceSummary">Chưa có playlist. Hãy thêm nguồn để bắt đầu.</div></div><div class="panel-controls"><button class="btn btn-soft btn-sm" id="refreshCatalog">Cập nhật danh sách</button><button class="btn btn-soft btn-sm" id="reloadChannels" title="Kiểm tra lại các kênh No signal">↻ Reload kênh</button><button class="btn btn-soft btn-sm" id="showDemo">▷ Kênh demo</button><button class="btn btn-soft btn-sm" id="exportBtn" title="Xuất danh sách thành JSON">↓ JSON</button></div></div>
         <label class="filter-label" for="mobileCategory">Danh mục</label>
         <select class="mobile-category" id="mobileCategory" aria-label="Lọc theo nhóm"><option value="all">Tất cả</option></select>
         <label class="search"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Tìm tên kênh, nhóm..." aria-label="Tìm kiếm kênh" /></label>
@@ -883,12 +905,12 @@ function channelThumbnail(channel) {
   paintPreview(tile, channelPreview(channel));
   return tile;
 }
-function renderList(){previewTiles.clear();const q=query.trim().toLocaleLowerCase('vi');let result=channels;
+function renderList(){previewTiles.clear();const footballView=filter==='group:'+footballGroup; $('iptvView').classList.toggle('football-view',footballView);$('libraryHeading').textContent=footballView?'Danh sách trận đấu':'Danh sách kênh';const q=query.trim().toLocaleLowerCase('vi');let result=channels;
   if(filter==='signal')result=result.filter(c=>channelPreview(c)?.status==='ok');else if(filter==='no-signal')result=result.filter(c=>channelPreview(c)?.status==='error');else if(filter==='favorites')result=result.filter(isFavorite);else if(filter==='group:'+footballGroup)result=matches;else if(filter.startsWith('group:'))result=result.filter(c=>c.group===filter.slice(6));
   if(q)result=result.filter(c=>(c.name+' '+c.group+' '+c.sourceName).toLocaleLowerCase('vi').includes(q));
   $('resultCount').textContent=result.length.toLocaleString('vi-VN');const list=$('channelsList');list.replaceChildren();
   if(!result.length){const empty=document.createElement('div');empty.className='empty-list';const h=document.createElement('strong');h.textContent=channels.length?'Không tìm thấy kênh phù hợp':'Thư viện còn trống';const p=document.createElement('div');p.textContent=channels.length?'Hãy thử nhóm khác hoặc thay đổi từ khóa tìm kiếm.':'Nhấn “＋ Thêm nguồn” để nhập M3U, JSON hoặc link stream.';if(filter==='signal'){h.textContent='Chưa tìm thấy kênh có tín hiệu phù hợp';p.textContent='Kênh lấy được hình sẽ xuất hiện ở đây.';}if(filter==='no-signal'){h.textContent='Chưa tìm thấy kênh No signal phù hợp';p.textContent='Các kênh không lấy được hình trong lần kiểm tra đầu sẽ xuất hiện ở đây.';}if(sources.length && sources.every(source => source.enabled === false)){h.textContent='Tất cả nguồn phát đang tắt';p.textContent='Mở Quản lý nguồn phát để bật lại nguồn bạn muốn xem.';}empty.append(h,p);list.append(empty);return;}
-  const fragment=document.createDocumentFragment();for(const c of result.slice(0,1200)){const card=document.createElement('div');card.className='channel'+(active?.key===c.key?' selected':'');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','Phát '+c.name);
+  const fragment=document.createDocumentFragment();for(const c of result.slice(0,1200)){const card=document.createElement('div');card.className='channel'+(c.group===footballGroup?' match-card':'')+(active?.key===c.key?' selected':'');card.setAttribute('role','button');card.tabIndex=0;card.setAttribute('aria-label','Phát '+c.name);
     const data=document.createElement('div');data.className='channel-data';const title=document.createElement('div');title.className='channel-name';title.textContent=c.name;title.title=c.name;const group=document.createElement('div');group.className='channel-group';group.textContent=c.group+' · '+c.sourceName;data.append(title,group);
     const star=document.createElement('button');star.type='button';star.className='star'+(isFavorite(c)?' lit':'');star.textContent=isFavorite(c)?'★':'☆';star.title='Thêm / bỏ yêu thích';star.setAttribute('aria-label','Yêu thích '+c.name);star.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(c);});card.append(channelThumbnail(c),data,star);card.addEventListener('click',()=>playChannel(c));card.addEventListener('keydown',e=>{if(e.target!==card)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();playChannel(c);}});fragment.append(card);
   }list.appendChild(fragment);if(result.length>1200){const note=document.createElement('div');note.className='footer-note';note.textContent=`Đang hiển thị 1.200 / ${result.length.toLocaleString('vi-VN')} kênh. Sử dụng tìm kiếm để lọc các kênh còn lại.`;list.append(note);}
