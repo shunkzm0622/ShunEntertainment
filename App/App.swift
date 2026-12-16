@@ -1,22 +1,38 @@
 import SwiftUI
+import UIKit
 import AVKit
 import KSPlayer
 import WebKit
 
 
 private enum ShunTheme {
-    static let ink = Color(red: 0.075, green: 0.145, blue: 0.29)
-    static let blue = Color(red: 0.08, green: 0.33, blue: 0.92)
-    static let muted = Color(red: 0.32, green: 0.42, blue: 0.55)
-    static let soft = Color(red: 0.90, green: 0.94, blue: 1)
-    static let primary = LinearGradient(colors: [Color(red: 0.22, green: 0.55, blue: 1), blue], startPoint: .topLeading, endPoint: .bottomTrailing)
+    private static func adaptive(light: UInt32, dark: UInt32) -> Color {
+        Color(uiColor: UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(red: CGFloat((hex >> 16) & 0xff) / 255,
+                           green: CGFloat((hex >> 8) & 0xff) / 255,
+                           blue: CGFloat(hex & 0xff) / 255, alpha: 1)
+        })
+    }
+
+    static let ink = adaptive(light: 0x13254a, dark: 0xedf3ff)
+    static let blue = adaptive(light: 0x1554eb, dark: 0x9bc4ff)
+    static let muted = adaptive(light: 0x526884, dark: 0xafc0dc)
+    static let soft = adaptive(light: 0xe5efff, dark: 0x233957)
+    static let glass = adaptive(light: 0xffffff, dark: 0x172339)
+    static let outline = adaptive(light: 0xffffff, dark: 0x354964)
+    static let canvas = adaptive(light: 0xeef6ff, dark: 0x091224)
+    static let blueGlow = adaptive(light: 0xd0e3ff, dark: 0x1e385f)
+    static let purpleGlow = adaptive(light: 0xebdfff, dark: 0x30294c)
+    static let warmGlow = adaptive(light: 0xffe2ce, dark: 0x382b39)
+    static let primary = LinearGradient(colors: [Color(red: 0.22, green: 0.55, blue: 1), Color(red: 0.08, green: 0.33, blue: 0.92)], startPoint: .topLeading, endPoint: .bottomTrailing)
 
     static var background: some View {
         ZStack {
-            Color(red: 0.93, green: 0.96, blue: 1)
-            RadialGradient(colors: [Color(red: 0.81, green: 0.89, blue: 1), .clear], center: .topTrailing, startRadius: 0, endRadius: 430)
-            RadialGradient(colors: [Color(red: 0.92, green: 0.87, blue: 1), .clear], center: .leading, startRadius: 0, endRadius: 430)
-            RadialGradient(colors: [Color(red: 1, green: 0.89, blue: 0.81), .clear], center: .bottomTrailing, startRadius: 0, endRadius: 360)
+            canvas
+            RadialGradient(colors: [blueGlow, .clear], center: .topTrailing, startRadius: 0, endRadius: 430)
+            RadialGradient(colors: [purpleGlow, .clear], center: .leading, startRadius: 0, endRadius: 430)
+            RadialGradient(colors: [warmGlow, .clear], center: .bottomTrailing, startRadius: 0, endRadius: 360)
         }.ignoresSafeArea()
     }
 }
@@ -35,7 +51,7 @@ struct ShunNativeApp: App {
     init() {
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .moviePlayback)
     }
-    var body: some Scene { WindowGroup { Television().preferredColorScheme(.light) } }
+    var body: some Scene { WindowGroup { Television() } }
 }
 
 @MainActor
@@ -109,6 +125,7 @@ struct Television: View {
         }
     }
 
+    @AppStorage("shunEntertainment.appearance.v1") private var darkMode = false
     @StateObject private var playback = Playback()
     @State private var catalog: [Station] = []
     @State private var query = ""
@@ -265,10 +282,37 @@ struct Television: View {
             navPill("Bóng đá", icon: "soccerball", selected: group == footballGroup && !onlyFavorites) { selectLibrary(group: footballGroup) }
             navPill("Yêu thích", icon: "heart", selected: onlyFavorites) { selectLibrary(favorites: true) }
             navPill("Camera", icon: "video", selected: false) { camera = true }
-        }.padding(5).background(Color.white.opacity(0.94), in: Capsule())
-          .overlay(Capsule().strokeBorder(Color.white, lineWidth: 1))
+        }.padding(5).background(ShunTheme.glass.opacity(0.94), in: Capsule())
+          .overlay(Capsule().strokeBorder(ShunTheme.outline, lineWidth: 1))
           .shadow(color: ShunTheme.blue.opacity(0.09), radius: 12, y: 5)
           .padding(.horizontal, 16).padding(.top, 5).padding(.bottom, 5)
+    }
+
+    private func appearanceButton(dark: Bool, icon: String, title: String) -> some View {
+        Button {
+            darkMode = dark
+        } label: {
+            Image(systemName: icon)
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(darkMode == dark ? Color.white : ShunTheme.muted)
+                .frame(width: 38, height: 38)
+                .background {
+                    if darkMode == dark { Capsule().fill(ShunTheme.primary) }
+                }
+                .contentShape(Rectangle())
+        }.buttonStyle(.plain)
+         .accessibilityLabel(title)
+         .accessibilityAddTraits(darkMode == dark ? .isSelected : [])
+    }
+
+    private var appearanceSelector: some View {
+        HStack(spacing: 2) {
+            appearanceButton(dark: false, icon: "sun.max", title: "Chế độ sáng")
+            appearanceButton(dark: true, icon: "moon", title: "Chế độ tối")
+        }.padding(4).background(ShunTheme.glass.opacity(0.94), in: Capsule())
+            .overlay(Capsule().strokeBorder(ShunTheme.outline, lineWidth: 1))
+            .accessibilityElement(children: .contain)
+            .accessibilityLabel("Chế độ giao diện")
     }
 
     private var brandHeader: some View {
@@ -278,10 +322,11 @@ struct Television: View {
                 .background(ShunTheme.primary, in: RoundedRectangle(cornerRadius: 14))
                 .shadow(color: ShunTheme.blue.opacity(0.22), radius: 8, y: 4)
             VStack(alignment: .leading, spacing: 3) {
-                Text("Shun Entertainment").font(.title3.weight(.heavy)).foregroundStyle(ShunTheme.ink)
+                Text("Shun Entertainment").font(.title3.weight(.heavy)).foregroundStyle(ShunTheme.ink).lineLimit(1).minimumScaleFactor(0.72)
                 Text("TV · Bóng đá · Camera").font(.caption).foregroundStyle(ShunTheme.muted)
             }
-            Spacer()
+            Spacer(minLength: 0)
+            appearanceSelector
         }.padding(.horizontal, 16).padding(.vertical, 8)
     }
 
@@ -411,7 +456,7 @@ struct Television: View {
         }.statusBarHidden(fullscreen).background {
             if fullscreen { Color.black.ignoresSafeArea() }
             else { ShunTheme.background }
-        }.foregroundStyle(ShunTheme.ink).tint(ShunTheme.blue).sheet(isPresented:$camera) {
+        }.foregroundStyle(ShunTheme.ink).tint(ShunTheme.blue).preferredColorScheme(darkMode ? .dark : .light).sheet(isPresented:$camera) {
             NavigationStack { TrafficCamera().navigationTitle("Traffic Camera").navigationBarTitleDisplayMode(.inline).toolbar { Button("Đóng") { camera = false } } }
         }.task { await updateFootballSchedule() }.task {
             do {
@@ -436,8 +481,8 @@ private extension View {
     }
 
     func shunGlass(radius: CGFloat) -> some View {
-        self.background(Color.white.opacity(0.78), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(Color.white, lineWidth: 1).allowsHitTesting(false))
+        self.background(ShunTheme.glass.opacity(0.78), in: RoundedRectangle(cornerRadius: radius, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: radius).strokeBorder(ShunTheme.outline, lineWidth: 1).allowsHitTesting(false))
             .shadow(color: ShunTheme.blue.opacity(0.055), radius: 8, y: 3)
     }
 }
@@ -488,7 +533,7 @@ private struct StationTile: View {
                             }
                         }
                         .clipShape(shape)
-                        .overlay { shape.strokeBorder(playing ? ShunTheme.blue : Color.white, lineWidth: playing ? 2 : 1) }
+                        .overlay { shape.strokeBorder(playing ? ShunTheme.blue : ShunTheme.outline, lineWidth: playing ? 2 : 1) }
                     .frame(width: row ? CGFloat(style.thumbnailWidth) : nil)
                     VStack(alignment:.leading,spacing:4) {
                     Text(station.name).font(.subheadline.weight(.semibold)).foregroundStyle(ShunTheme.ink).lineLimit(2, reservesSpace: true)
@@ -500,7 +545,7 @@ private struct StationTile: View {
                 Image(systemName: favorite ? "heart.fill" : "heart")
                     .font(.system(size: 16, weight: .semibold))
                     .foregroundStyle(favorite ? Color.pink : ShunTheme.blue)
-                    .frame(width: 30, height: 30).background(Color.white.opacity(0.92), in: Circle())
+                    .frame(width: 30, height: 30).background(ShunTheme.glass.opacity(0.92), in: Circle())
                     .frame(width: 44, height: 44).contentShape(Rectangle())
             }.buttonStyle(.plain)
              .accessibilityLabel((favorite ? "Bỏ yêu thích " : "Yêu thích ") + station.name)
