@@ -1,15 +1,15 @@
 {
   "https://iptv-org.github.io/iptv/categories/sports.m3u": {
-    "fingerprint": "c8d43eeedf6428ce258d2c2823a97c3b7dba44002cf61b8b96ec1fa330c4d802",
-    "changedAt": "2026-12-14T06:57:14.902Z"
+    "fingerprint": "1d940227d1260f947641388878b2e871fb7cb2ec55f216ce5a25820f02fc332f",
+    "changedAt": "2026-12-20T20:28:57.271Z"
   },
   "https://pub-5ead3f4154b54b7d8fb7e59d5ce390d1.r2.dev/xoilac.json": {
     "fingerprint": "11d53266f4c25b3369801304549e122a00506ccba4d92765d0f9c1616ae1ed3d",
     "changedAt": "2026-12-06T23:05:53.348Z"
   },
   "https://thtt.pages.dev/tttt.m3u": {
-    "fingerprint": "55ee66c8b1877d439d82df69c26685313e6715b38fec4a4d954bf92ace636b64",
-    "changedAt": "2026-12-14T06:57:13.967Z"
+    "fingerprint": "93c5cab652a12cd5800325eec8ff28237680cf6f3afcf2b848ec69b6a99c1da7",
+    "changedAt": "2026-12-20T20:28:56.479Z"
   },
   "https://tanphat-qt-tv.tanphat-laser.workers.dev/": {
     "fingerprint": "f664c2d9192680a08f0a976c6d412489402ccce1a5f1497b8c66d225515ee201",
@@ -28,16 +28,16 @@
     "changedAt": "2026-12-05T16:25:19.454Z"
   },
   "https://iptv-org.github.io/iptv/countries/vn.m3u": {
-    "fingerprint": "7821f68b87d618b740c6b83a4a5aecc6d851d95a485795ca3314b64740c6daa5",
-    "changedAt": "2026-12-14T06:57:14.780Z"
+    "fingerprint": "6088cf84cf1165fbf2397f4c3d620b4ca8102a585ae265ec5921ce8b84b24656",
+    "changedAt": "2026-12-20T20:28:57.192Z"
   },
   "https://raw.githubusercontent.com/khanh71/All-In-One-IPTV/main/http-iptv.m3u": {
     "fingerprint": "e22c7a716ad9322cfd4fecbbf9d268b80e8779495ba5fd5e9a3b792ecc5a07a3",
     "changedAt": "2026-12-05T16:25:19.868Z"
   },
   "https://dl.dropboxusercontent.com/s/o5vygit34v9ryly71gam4/coban66.m3u?rlkey=auyoon54hfubajt16nc7u7dbn&dl=0": {
-    "fingerprint": "0c4e7f9cd31c1aa139bf16a106c4a638727fb8536e30a530990d06c0b1510909",
-    "changedAt": "2026-12-14T06:57:15.568Z"
+    "fingerprint": "5107fed7cfd3f641774a9eecd7ce8a9f6cb96e5aad6a848fc7942e0bd224e2db",
+    "changedAt": "2026-12-20T20:28:57.991Z"
   },
   "https://vmttv.dpdns.org/tv360/?id=vtv10": {
     "fingerprint": "d2d4036881c479cfc50f6b835e7cfe6fc21c20086eca17f3b813c7ac8ec8a78f",
@@ -48,12 +48,12 @@
     "changedAt": "2026-12-06T23:05:58.996Z"
   },
   "https://drive.google.com/file/d/16lo5B7kaqmre5z4kh-sfWVRoi-r0xlmj/view": {
-    "fingerprint": "b1ab5e87d6dd2f8ddf9a4736a2df2a5b0f49a2fe7708b6fbbe0236f0ff19b11b",
-    "changedAt": "2026-12-14T06:57:18.221Z"
+    "fingerprint": "e453f13370b0b292e7b87a163ce9b6a13931209b2b7ba19c3b5df619008417b6",
+    "changedAt": "2026-12-20T20:28:59.761Z"
   },
   "http://tiny.cc/listco": {
-    "fingerprint": "0c4e7f9cd31c1aa139bf16a106c4a638727fb8536e30a530990d06c0b1510909",
-    "changedAt": "2026-12-14T06:57:18.771Z"
+    "fingerprint": "5107fed7cfd3f641774a9eecd7ce8a9f6cb96e5aad6a848fc7942e0bd224e2db",
+    "changedAt": "2026-12-20T20:29:00.527Z"
   },
   "https://raw.githubusercontent.com/ChangeGod/viti/main/listtvgiang": {
     "fingerprint": "987bf0886786b195b6c97c2fcbcd92999ae5d829e40f2062484937d283e281f6",
