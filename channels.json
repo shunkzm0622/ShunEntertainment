@@ -16765,5 +16765,941 @@
     "group": "KÊNH THIẾT YẾU",
     "logo": "https://i.imgur.com/ZP0D6Rd.png",
     "url": "http://tvc-hls.cdnvideo.ru/tvc-res/smil:vd9221.smil/playlist.m3u8"
+  },
+  {
+    "name": "Can Tho TV 3 (1080p)",
+    "group": "Undefined",
+    "logo": "https://i.ibb.co/d4G2PD9s/cantho3-2025.png",
+    "url": "https://tldigital-lemonplay01-mrvibes-tl2848277.duckdns.org:8443/abr/ct3/v0/playlist.m3u8"
+  },
+  {
+    "name": "Can Tho TV (1080p)",
+    "group": "General",
+    "logo": "https://i.ibb.co/MDhNH26J/cantho1-2025.png",
+    "url": "https://tldigital-lemonplay01-mrvibes-tl2848277.duckdns.org:8443/abr/ct1/v0/playlist.m3u8"
+  },
+  {
+    "name": "Dak Lak TV (720p)",
+    "group": "Undefined",
+    "logo": "https://i.imgur.com/gFfZvTW.png",
+    "url": "https://cdn.drt.vn/live/285a27750861b964c27af22091662a74f2f/chunklist.m3u8"
+  },
+  {
+    "name": "Dong Thap TV (720p)",
+    "group": "General",
+    "logo": "https://i.ibb.co/XFX7yw0/logo2-1.png",
+    "url": "https://tldigital-babikieumypt-22th2.duckdns.org/THDT/thdttv/chunklist.m3u8"
+  },
+  {
+    "name": "Nghe An TV (1080p)",
+    "group": "General",
+    "logo": "https://i.imgur.com/d9YEEwC.png",
+    "url": "https://live.mediatech.vn/live/2859591eef2e92249b682db021f4247c364/chunklist.m3u8"
+  },
+  {
+    "name": "ON BiBi (1080p)",
+    "group": "Kids",
+    "logo": "https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/VTVCab8%20-%20ON%20BiBi.png",
+    "url": "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS"
+  },
+  {
+    "name": "ON Golf (1080p)",
+    "group": "Sports",
+    "logo": "https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/ON%20Golf.png",
+    "url": "https://vmttv.dpdns.org/tv360?id=vtvcab-23-golf-channel"
+  },
+  {
+    "name": "Quang Ngai TV (1080p)",
+    "group": "Undefined",
+    "logo": "https://i.imgur.com/QckiN3H.png",
+    "url": "https://live.mediatech.vn/live/285aaa79b4b265a457d81bb72bc32e2c114/chunklist.m3u8"
+  },
+  {
+    "name": "Alkass Eight (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/ADQkn9l.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_8/index.m3u8"
+  },
+  {
+    "name": "Alkass Five (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/6RGNGsM.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_5/index.m3u8"
+  },
+  {
+    "name": "Alkass Four (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/iDL65Wu.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_4/index.m3u8"
+  },
+  {
+    "name": "Alkass Nine (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/HZmyKrS.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_9/index.m3u8"
+  },
+  {
+    "name": "Alkass One (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/10mmlha.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_1/index.m3u8"
+  },
+  {
+    "name": "Alkass Seven (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/3eyHP3S.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_7/index.m3u8"
+  },
+  {
+    "name": "Alkass SHOOF 2 (720p)",
+    "group": "Sports",
+    "logo": "https://shoof.alkass.net/assets/images/shoof2.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_shoof_2/index.m3u8"
+  },
+  {
+    "name": "Alkass SHOOF 3 (1080p)",
+    "group": "Sports",
+    "logo": "https://shoof.alkass.net/assets/images/shoof3.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_shoof_3/index.m3u8"
+  },
+  {
+    "name": "Alkass SHOOF (1080p)",
+    "group": "Sports",
+    "logo": "https://shoof.alkass.net/assets/images/shoof.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_shoof_1/index.m3u8"
+  },
+  {
+    "name": "Alkass Six (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/CrPSPSC.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_6/index.m3u8"
+  },
+  {
+    "name": "Alkass Ten (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/zbWYks3.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_10/index.m3u8"
+  },
+  {
+    "name": "Alkass Three (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/d57BdFh.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_3/index.m3u8"
+  },
+  {
+    "name": "Alkass Two (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/8w61kFX.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/alkass/alkass_2/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 1 (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Vtk2cGI.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 1 France (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Vtk2cGI.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_fr_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 1 Turk (1080p)",
+    "group": "Sports",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/2/27/BeinSports1.svg/revision/latest?cb=20230910184457",
+    "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_1/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 2 (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/vUJZSvs.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_2_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 2 Turk (1080p)",
+    "group": "Sports",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/4/40/BeinSports2.svg/revision/latest?cb=20230910185720",
+    "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_2/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 3 (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/UYSMao3.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_3_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 3 Turk (1080p)",
+    "group": "Sports",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/5/53/BeIN_Sports_3_2017_Rectangle.png/revision/latest/scale-to-width-down/1000?cb=20251213114000",
+    "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_3/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 4 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/vwAgJNi.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_4_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 4 Turk (1080p)",
+    "group": "Sports",
+    "logo": "https://static.wikia.nocookie.net/logopedia/images/9/96/Logo_bein_sports_4.png/revision/latest/scale-to-width-down/1000?cb=20251213115820",
+    "url": "http://edge02.cdn.omxx.net/live/tr/tr/unit/beIN_Sports_4/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 5 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/2Rha5aY.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_5_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 6 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/0wBdLYb.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_6_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 7 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/iODFwZi.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_7_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports 8 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/CaFEyVn.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_8_fhd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/RLrMBlm.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports English 1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/uqVwDrB.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_1_en_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports News (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/ZNjQzR5.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sports_news/index.m3u8"
+  },
+  {
+    "name": "beIN Sports USA (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/BeIN_Sports_logo_%28vertical_version%29.svg/500px-BeIN_Sports_logo_%28vertical_version%29.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/bein_sports/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/O9lTxQA.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_1_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 2 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/08Y2CW1.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_2_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 3 (1080p)",
+    "group": "Sports",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/logos-_beINSPORTSXTRA3.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_3_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 4 (720p)",
+    "group": "Sports",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRclZPKBJ19uLwHVtsdzc0a_SMaxHne7MiyG8KRmB-FlkPwiEMF6YXpp5pG&s=10",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_4_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 5 (720p)",
+    "group": "Sports",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSkp6IxRtgjtowTSi2Kc4dwr7IQTWeksc74Dhwczn7xmHUdLtK78r_lVA&s=10",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_5_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 6 (720p)",
+    "group": "Sports",
+    "logo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTgsn6DAZ83OYm60D1GTM45z_7Gwg3Mj7hz-SXQ7kCF2bZOx2ZrOo4LnE&s=10",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_6_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 7 (720p)",
+    "group": "Sports",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_07_bein.com_.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_7_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 8 (720p)",
+    "group": "Sports",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_08_Bein.com_.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_8_hd/index.m3u8"
+  },
+  {
+    "name": "beIN Sports Xtra 9 (720p)",
+    "group": "Sports",
+    "logo": "https://beinsportsksa.net/wp-content/themes/bein/assets/images/channels/beIN_SPORTS_XTRA_Digital_09_Bein.com_.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/qa/bein/bein_sport_xtra_9_hd/index.m3u8"
+  },
+  {
+    "name": "Big Ten Network (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/3/39/Big_Ten_Network_Logo.svg/960px-Big_Ten_Network_Logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/big_ten_network/index.m3u8"
+  },
+  {
+    "name": "Canal+ Foot (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Canal%2BFoot.png",
+    "url": "http://edge02.cdn.omxx.net/live/fr/fr/unit/foot/index.m3u8"
+  },
+  {
+    "name": "CBS Sports Network USA HD (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/A8CnA8g.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/cbs_sports_network/index.m3u8"
+  },
+  {
+    "name": "Club TV (Italy) (576p)",
+    "group": "News;Sports",
+    "logo": "",
+    "url": "https://5a1178b42cc03.streamlock.net/travel/travel/playlist.m3u8"
+  },
+  {
+    "name": "DAZN 1 Spain (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/2Z2EmZF.png",
+    "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_1_fhd/index.m3u8"
+  },
+  {
+    "name": "DAZN 3 Spain (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/2rXsq2m.png",
+    "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_3/index.m3u8"
+  },
+  {
+    "name": "DAZN F1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/yFCr5XX.png",
+    "url": "http://edge02.cdn.omxx.net/live/es/es/unit/dazn_f1_fhd/index.m3u8"
+  },
+  {
+    "name": "Digi Sport 1 HD (1080i)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/5zMxDYq.png",
+    "url": "http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_1_hd/index.m3u8"
+  },
+  {
+    "name": "Digi Sport 2 HD (1080i)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/KWDUi3v.png",
+    "url": "http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_2_hd/index.m3u8"
+  },
+  {
+    "name": "Digi Sport 3 (576i)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/T1ci5UK.png",
+    "url": "http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_3/index.m3u8"
+  },
+  {
+    "name": "Digi Sport 4 (1080i)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Knj9I6f.png",
+    "url": "http://edge02.cdn.omxx.net/live/ro/ro/unit/digi_sport_4/index.m3u8"
+  },
+  {
+    "name": "El-Heddaf TV (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/cDkIDIA.png",
+    "url": "http://edge02.cdn.omxx.net/live/ar/dz/xx/el_heddaf/index.m3u8"
+  },
+  {
+    "name": "ESPN 2 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/00tsvjE.png",
+    "url": "http://23.237.104.27:8080/USA_ESPN2/index.m3u8"
+  },
+  {
+    "name": "ESPN 3 Latin America (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/ESPN3_Logo.png/960px-ESPN3_Logo.png",
+    "url": "http://38.250.174.39:8199/play/a01l/index.m3u8"
+  },
+  {
+    "name": "ESPN 4 Latin America (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/ESPN_4_logo.svg/960px-ESPN_4_logo.svg.png",
+    "url": "http://38.250.174.39:8199/play/a03i/index.m3u8"
+  },
+  {
+    "name": "ESPN 5 Latin America (720p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/ESPN_5_logo.svg/960px-ESPN_5_logo.svg.png",
+    "url": "https://bantel-cdn1.iptvperu.tv:1936/btnscrtn/espn5-mux/playlist.m3u8"
+  },
+  {
+    "name": "ESPN (United States) (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png",
+    "url": "http://23.237.104.27:8080/USA_ESPN1/index.m3u8"
+  },
+  {
+    "name": "ESPNU (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/HiBrysh.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/espnu/index.m3u8"
+  },
+  {
+    "name": "FanDuel TV (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/YPHrFU0.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/fox_sports_racing/index.m3u8"
+  },
+  {
+    "name": "Fox Sports 2 (1080p)",
+    "group": "Sports",
+    "logo": "https://imgx.fubo.tv/station_logos/fs2_c.png",
+    "url": "http://23.237.104.27:8080/USA_FS1/index.m3u8"
+  },
+  {
+    "name": "FUTV (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/f8BkLql.png",
+    "url": "http://186.33.57.100:8000/play/a179/index.m3u8"
+  },
+  {
+    "name": "Golf Channel (United States) (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Lgux6Ik.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/golf_channel/index.m3u8"
+  },
+  {
+    "name": "IRIB 3 (1082p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/IRIB_TV3_LOGO.svg/960px-IRIB_TV3_LOGO.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/ir/ir/unit/irib_3/index.m3u8"
+  },
+  {
+    "name": "L1 Max (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/2fziU2B.png",
+    "url": "http://186.33.57.100:8000/play/a2lc/index.m3u8"
+  },
+  {
+    "name": "Match! Ultra (576p)",
+    "group": "Sports",
+    "logo": "https://www.kartina.tv/media/news/images/News/SEO/kanal-match-ultra.jpg",
+    "url": "http://45.132.87.69:8080/match/index.m3u8"
+  },
+  {
+    "name": "MLB Network (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/sA5V39D.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/mlb_network/index.m3u8"
+  },
+  {
+    "name": "Movistar Deportes (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Zt3iE86.png",
+    "url": "http://186.33.57.100:8000/play/a2m7/index.m3u8"
+  },
+  {
+    "name": "NBA TV Canada (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/a/a4/NBA_TV_Canada_2020.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nba_tv/index.m3u8"
+  },
+  {
+    "name": "NBC Sports Boston (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/NBC_Sports_Boston.png/960px-NBC_Sports_Boston.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nbc_sports_boston/index.m3u8"
+  },
+  {
+    "name": "NBC Sports California Plus (1080p) [Not 24/7]",
+    "group": "Sports",
+    "logo": "",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nbc_sports_california/index.m3u8"
+  },
+  {
+    "name": "NESN (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Lv1bUG5.png",
+    "url": "http://23.237.104.106:8080/USA_NESN/index.m3u8"
+  },
+  {
+    "name": "NFL Network (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/en/thumb/8/8f/NFL_Network_logo.svg/960px-NFL_Network_logo.svg.png",
+    "url": "http://23.237.104.27:8080/USA_NFL_NETWORK/index.m3u8"
+  },
+  {
+    "name": "NFL RedZone (1080p) [Not 24/7]",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/5lPqQj5.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nfl_redzone/index.m3u8"
+  },
+  {
+    "name": "NHL Network (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/UNZ8bef.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/nhl_network/index.m3u8"
+  },
+  {
+    "name": "Premier Sports 1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/eOybZMU.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports/index.m3u8"
+  },
+  {
+    "name": "Premier Sports 2 (Ireland) (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Fx1n84p.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/uk/unit/premier_sports_2_hd/index.m3u8"
+  },
+  {
+    "name": "Prima Sport 5 HD (1080i)",
+    "group": "Sports",
+    "logo": "https://www.media-max.ro/wp-content/uploads/2022/11/Prima-Sport-5-HD-disponibil-in-grila-Vodafone.jpg",
+    "url": "http://edge02.cdn.omxx.net/live/ro/ro/unit/prima_sport_5/index.m3u8"
+  },
+  {
+    "name": "Rai Sport (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/6PEevOM.png",
+    "url": "http://edge02.cdn.omxx.net/live/it/it/unit/rai-sport/index.m3u8"
+  },
+  {
+    "name": "RMC Sport 1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/NsFTG7u.png",
+    "url": "http://edge02.cdn.omxx.net/live/fr/fr/unit/rmc_sport_1/index.m3u8"
+  },
+  {
+    "name": "Sky Sport Max (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/WS3JZ4F.png",
+    "url": "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-max/index.m3u8"
+  },
+  {
+    "name": "Sky Sport Moto GP (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Sky_Sport_MotoGP_-_Logo_2020.svg/960px-Sky_Sport_MotoGP_-_Logo_2020.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-moto-gp/index.m3u8"
+  },
+  {
+    "name": "Sky Sport Tennis (Italy) (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Sky_Sport_Tennis.svg/960px-Sky_Sport_Tennis.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-nba/index.m3u8"
+  },
+  {
+    "name": "Sky Sport Uno (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Sky_Sport_Uno_-_Logo_2020.svg/960px-Sky_Sport_Uno_-_Logo_2020.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/it/it/unit/sky-sport-uno/index.m3u8"
+  },
+  {
+    "name": "Sport 1 (Ukraine) (576p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/Zjb8awW.png",
+    "url": "http://edge02.cdn.omxx.net/live/ua/ua/unit/sport_1/index.m3u8"
+  },
+  {
+    "name": "Sport TV (1080p)",
+    "group": "Sports",
+    "logo": "https://www.beltelecom.by/sites/default/files/styles/200200/public/tv-channels/2025-10/sporttv.png",
+    "url": "http://media1.skifnet.by/sporttv/index.m3u8"
+  },
+  {
+    "name": "Tigo Sports (Bolivia) (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Tigo_Sports_2025.png/960px-Tigo_Sports_2025.png",
+    "url": "http://186.33.57.100:8000/play/a1az/index.m3u8"
+  },
+  {
+    "name": "TNT Sports Premium HD (1080p)",
+    "group": "Sports",
+    "logo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/TNT_Sports_Premium_%28Argentina%29.png/960px-TNT_Sports_Premium_%28Argentina%29.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
+    "url": "https://streaming.onnethn.com/TNT_SPORTS/index.m3u8"
+  },
+  {
+    "name": "TV4 Sport Live 1 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/rveZPpn.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/tv4_sport_live_1/index.m3u8"
+  },
+  {
+    "name": "TV4 Sport Live 2 (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/a59DoEM.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/tv4_sport_live_2/index.m3u8"
+  },
+  {
+    "name": "TV4 Sport Live 3 (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/zkPpXQB.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/c_more_live_3/index.m3u8"
+  },
+  {
+    "name": "TV4 Sport Live 4 (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/KBHOg6D.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/c_more_live_4/index.m3u8"
+  },
+  {
+    "name": "TVP Sport (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/JUZDOCO.png",
+    "url": "https://tvpi.bartek.lol/tvpsport.m3u8"
+  },
+  {
+    "name": "USA Network (1080p)",
+    "group": "Comedy;Movies;Series;Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/USA_Network_logo_%282016%29.svg/960px-USA_Network_logo_%282016%29.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/usa_network/index.m3u8"
+  },
+  {
+    "name": "V Sport Extra (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/xwdHxtk.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_extra/index.m3u8"
+  },
+  {
+    "name": "V Sport Football (720p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/8zupSOw.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_football/index.m3u8"
+  },
+  {
+    "name": "V Sport Golf (540p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/wCw8Pmz.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_golf/index.m3u8"
+  },
+  {
+    "name": "V Sport Motor (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/zspl8AY.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_motor/index.m3u8"
+  },
+  {
+    "name": "V Sport Vinter (1080p)",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/1vtjktv.png",
+    "url": "http://edge02.cdn.omxx.net/live/se/se/unit/v_sport_vinter/index.m3u8"
+  },
+  {
+    "name": "Videoland Sports",
+    "group": "Sports",
+    "logo": "https://i.imgur.com/9FCjq5E.png",
+    "url": "http://70.39.201.210/gatt?id=gat%3A%3Avideoland-sport"
+  },
+  {
+    "name": "Willow Sports (1080p)",
+    "group": "Sports",
+    "logo": "https://provider-static.plex.tv/epg/cms/production/acf3d1d8-c53e-49ca-86e9-0d9410b106b4/Willow_Sports_dark_Background_1500_1000_color.png",
+    "url": "https://d36r8jifhgsk5j.cloudfront.net/Willow_TV1080p.m3u8"
+  },
+  {
+    "name": "WWE Network (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/WWE_Network_logo.svg/500px-WWE_Network_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/en/us/unit/wwe_network/index.m3u8"
+  },
+  {
+    "name": "Xsports (576i)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Xsports_logo.png",
+    "url": "http://186.219.52.187/zoomoo/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport 2 (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_2/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport 3 (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_3/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport 4 (720p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_4/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport 5 (720p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_5/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport 6 (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_6/index.m3u8"
+  },
+  {
+    "name": "Ziggo Sport SD (1080p)",
+    "group": "Sports",
+    "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Ziggo_Sport_logo.svg/960px-Ziggo_Sport_logo.svg.png",
+    "url": "http://edge02.cdn.omxx.net/live/nl/nl/unit/ziggo_sport_1/index.m3u8"
+  },
+  {
+    "name": "ON Vie Giải Trí",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/7GSKm46.png",
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd"
+  },
+  {
+    "name": "ON Movies",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/765Y3jw.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-4-on-movies"
+  },
+  {
+    "name": "ON E Channel",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/87JEXEQ.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-5-e-channel-hd"
+  },
+  {
+    "name": "ON O2TV",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/nqwVkmM.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=o2tv"
+  },
+  {
+    "name": "ON BiBi",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/YFmPo7l.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-8-bi-bi-sd"
+  },
+  {
+    "name": "ON Info TV",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/jp57P0v.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-9-infotv-hd"
+  },
+  {
+    "name": "ON Cine",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/6f9ngwY.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab10-on-cine-hd"
+  },
+  {
+    "name": "ON Style TV",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/DgacoQ1.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-12-styletv-hd"
+  },
+  {
+    "name": "ON Music",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/45BXPY3.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab15-on-music"
+  },
+  {
+    "name": "ON Trending TV",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/hHYzxmS.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab17-trending-tv"
+  },
+  {
+    "name": "ON Vie DRAMAS",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/n7QICK7.png",
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd"
+  },
+  {
+    "name": "ON VFamily",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/R82M53x.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-20-v-family-hd"
+  },
+  {
+    "name": "ON KIDS",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/Y2SzhHG.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-21-cartoon-kids-hd"
+  },
+  {
+    "name": "On Life",
+    "group": "KÊNH VTVcab",
+    "logo": "https://i.imgur.com/2xT5HFx.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vtvcab-22-life-tv-hd"
+  },
+  {
+    "name": "SCTV2 - todayTV HD",
+    "group": "KÊNH GIẢI TRÍ",
+    "logo": "https://i.imgur.com/iMDjKF9.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=sctv2-today-tv"
+  },
+  {
+    "name": "SCTV6 - FIM 360 HD",
+    "group": "KÊNH PHIM TRUYỆN",
+    "logo": "https://i.postimg.cc/PqcqqxhT/FIM360-logo.webp",
+    "url": "https://vmttv.dpdns.org/tv360/?id=sctv6"
+  },
+  {
+    "name": "HTV1 HD",
+    "group": "KÊNH HTV - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/KEMSBD3.png",
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php?id=htv1"
+  },
+  {
+    "name": "HTV3 HD",
+    "group": "KÊNH HTV - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/TCoIsVF.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htv3"
+  },
+  {
+    "name": "HTV4 HD",
+    "group": "KÊNH HTV - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/BcCA0x2.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htv4"
+  },
+  {
+    "name": "HTV5 HD",
+    "group": "KÊNH HTV - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/EI0mJRf.png",
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php?id=an-vien-hd"
+  },
+  {
+    "name": "HTV7 HD",
+    "group": "KÊNH HTV - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/n2PEK28.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htv7-hd"
+  },
+  {
+    "name": "HTVC DU LỊCH & CUỘC SỐNG HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/mDemDFL.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc-du-lich-cuoc-song"
+  },
+  {
+    "name": "HTVC GIA ĐÌNH HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/Al6xJme.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc-gia-dinh"
+  },
+  {
+    "name": "HTVC PHIM HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/P0wqvmu.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc-phim-truyen-hd"
+  },
+  {
+    "name": "HTVC PHỤ NỮ HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/FxzpvHI.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc-phu-nu"
+  },
+  {
+    "name": "HTVC THUẦN VIỆT HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/KtMeo6q.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc-thuan-viet"
+  },
+  {
+    "name": "HTVC+ HD",
+    "group": "KÊNH HTVC - BÁO VÀ PTTH TPHCM",
+    "logo": "https://i.imgur.com/Tkjs3C5.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=htvc"
+  },
+  {
+    "name": "TH VĨNH LONG 2 HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/zGv54Ed.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vinh-long-2"
+  },
+  {
+    "name": "TH VĨNH LONG 3 HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/44c1Yoz.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vinh-long-3"
+  },
+  {
+    "name": "TH VĨNH LONG 4 HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/JWDsJxB.png",
+    "url": "https://tv.vietanhtv.top/vieon/vieon.php?id=thvl4-hd"
+  },
+  {
+    "name": "TH VĨNH LONG 5 HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/hSdSUqx.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=vinh-long-5"
+  },
+  {
+    "name": "TTV - TH THANH HOÁ HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/UwTCbZ5.png",
+    "url": "http://cdnet-cdn-02.onsports.vn/hls/THANHHOATV/03.m3u8"
+  },
+  {
+    "name": "ĐTV - TH ĐIỆN BIÊN HD",
+    "group": "KÊNH TRONG NƯỚC & ĐỊA PHƯƠNG",
+    "logo": "https://i.imgur.com/hMDRDxN.png",
+    "url": "http://ott4.nethubtv.vn/live/dbientv/chunklist_2.m3u8"
+  },
+  {
+    "name": "ASIAN FOOD NETWORK",
+    "group": "KÊNH ĐẶC SẮC",
+    "logo": "https://i.imgur.com/hnKYaz4.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=afn-hd"
+  },
+  {
+    "name": "History",
+    "group": "KÊNH ĐẶC SẮC",
+    "logo": "https://i.imgur.com/P5aKEES.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=history-hd"
+  },
+  {
+    "name": "HGTV",
+    "group": "KÊNH ĐẶC SẮC",
+    "logo": "https://i.imgur.com/BwBr0ib.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=hgtv"
+  },
+  {
+    "name": "KBS WORLD",
+    "group": "KÊNH TỔNG HỢP NUỚC NGOÀI",
+    "logo": "https://i.imgur.com/LbKpthb.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=kbs-world"
+  },
+  {
+    "name": "KCM",
+    "group": "KÊNH GIẢI TRÍ",
+    "logo": "https://i.postimg.cc/bDnK4qmg/KCM.png",
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8"
+  },
+  {
+    "name": "KIX HD",
+    "group": "KÊNH GIẢI TRÍ",
+    "logo": "https://i.imgur.com/Q83Q3gl.png",
+    "url": "https://vmttv.dpdns.org/tv360/?id=kix"
+  },
+  {
+    "name": "RT Documentary",
+    "group": "KÊNH ĐẶC SẮC",
+    "logo": "https://i.imgur.com/C6fylkt.png",
+    "url": "https://flussonic.mkpnet.ru/tv-501eac834b24c3cf/video.m3u8"
+  },
+  {
+    "name": "WDR International",
+    "group": "KÊNH TỔNG HỢP NUỚC NGOÀI",
+    "logo": "https://i.imgur.com/APpNWp4.png",
+    "url": "https://wdr-live.ard-mcdn.de/wdr/live/hls/int/master.m3u8"
   }
 ]
