@@ -782,6 +782,12 @@ function addSource(name,items,meta={}){if(!items.length)throw Error('Không tìm
 const feedIndex = 'https://raw.githubusercontent.com/shunkzm0622/ShunEntertainment/main/feeds.json';
 const footballGroup = 'Bóng đá trực tiếp';
 const footballCache = 'streamhub.thtt.v1';
+// THTT group-title varies by provider. Only merge timed pairs, keeping
+// qualifiers such as U21 and Women and the original names for searches.
+function fixtureTeamKey(name) {
+  const normalized=channelNameKey(name).replace(/\s+/g,' ');
+  return normalized.replace(/^f\.?c\.?\s+|\s+f\.?c\.?$/g,'') || normalized;
+}
 // Keep raw entries in the existing cache so older clients can still read them.
 function groupMatches(entries) {
   const fixtures = new Map();
@@ -793,12 +799,15 @@ function groupMatches(entries) {
     const body = raw.slice(0,raw.length-tags.length).trim();
     const comment = body.match(/\s+\((?!W\)|Women\)|Nữ\)|U\d+\)|Reserves\))([^()]+)\)$/i);
     const team = comment ? body.slice(0,comment.index).trim() : body;
-    const when = parts ? parts[2]+' '+parts[3] : '';
-    const key = parts && /\S\s+vs\.?\s+\S/i.test(team)
-      ? [when,entry.league||'',team.toLowerCase().replace(/\s+/g,' ')].join('|') : entry.url;
+    const when = parts ? parts[2].padStart(5,'0')+' '+parts[3].split('/').map(n=>n.padStart(2,'0')).join('/') : '';
+    const sides = team.split(/\s+vs\.?\s+/i);
+    const key = parts && sides.length===2 && sides.every(s=>s.trim())
+      ? JSON.stringify([when,...sides.map(fixtureTeamKey)]) : entry.url;
     if (!fixtures.has(key)) fixtures.set(key,{...entry, key:'fixture:'+key, name:team,
-      group:footballGroup, sourceName:'THTT',sourceId:'thtt',when, marker:parts?.[1]||'',servers:[]});
+      group:footballGroup, sourceName:'THTT',sourceId:'thtt',when, marker:parts?.[1]||'',servers:[],aliases:[]});
     const fixture=fixtures.get(key);
+    if(team!==fixture.name && !fixture.aliases.includes(team))fixture.aliases.push(team);
+    if(parts?.[1]==='🟢')fixture.marker='🟢';
     if(fixture.servers.some(s=>s.url===entry.url)) continue;
     const number=fixture.servers.length+1;
     const label=[comment?.[1],tags.trim()].filter(Boolean).join(' ') || 'Nguồn '+number;
@@ -1389,7 +1398,7 @@ function renderList(){
     for(const c of result){
       const title=norm(c.name);
       if(title===q)exact.push(c);
-      else if(title.includes(q)||norm([c.group,c.sourceName,c.when,...(c.servers||[]).map(s=>s.name)].join(' ')).includes(q))other.push(c);
+      else if(title.includes(q)||norm([c.group,c.sourceName,c.when,c.aliases?.join(' '),...(c.servers||[]).map(s=>s.name)].join(' ')).includes(q))other.push(c);
     }
     result=exact.concat(other);
   }
