@@ -118,7 +118,7 @@ a{color:var(--blue)}
 .top-actions{justify-content:flex-end;gap:8px}.top-actions:has(#manageSources[hidden]){display:none}
 .btn{border:1px solid transparent;background:#e5efff;color:#1553c4;border-radius:14px;padding:11px 15px;font-size:14px;font-weight:650;min-height:40px;box-shadow:none;transition:background .15s,transform .15s}
 .btn:hover{filter:none;background:#d8e8ff}.btn:active{transform:scale(.98)}
-.btn-primary,.btn-primary:hover{background:linear-gradient(145deg,#398bff,#1554eb);color:white;box-shadow:0 5px 12px #1259ff29}
+.btn-primary,.btn-primary:hover{background:linear-gradient(145deg,#225fd7,#1247c7);color:white;box-shadow:0 5px 12px #1259ff29}
 .btn-primary:hover{filter:brightness(1.06)}
 .btn-soft{background:#e5efff;border-color:transparent;color:#1553c4}
 .btn-danger{color:#a72e4b;background:#fff0f3;border-color:#efd6df}
@@ -129,7 +129,7 @@ button:disabled{opacity:.44}
 .view-nav .nav-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;padding:11px 19px;border:0;border-radius:30px;color:#526884;background:transparent;font-weight:700;font-size:14px;white-space:nowrap;min-height:44px;transition:background .16s,color .16s}
 .nav-pill svg{width:20px;height:20px;flex:none}
 .view-nav .nav-pill:hover{background:#eaf2ff;color:#1553c4}
-.view-nav .nav-pill[aria-current="page"]{background:linear-gradient(150deg,#398bff,#1554eb);color:white;box-shadow:0 5px 12px #1259ff29}
+.view-nav .nav-pill[aria-current="page"]{background:linear-gradient(150deg,#225fd7,#1247c7);color:white;box-shadow:0 5px 12px #1259ff29}
 .content{grid-template-columns:minmax(0,1fr) minmax(345px,405px);align-items:start;gap:22px;margin:0;max-width:none}
 .content>section:first-child{min-width:0}
 .section-title{font-size:17px;font-weight:800;letter-spacing:-.3px;text-transform:none;color:var(--ink);margin:0 0 14px;gap:10px}
@@ -139,11 +139,11 @@ button:disabled{opacity:.44}
 .player-header{padding:16px 18px;border-color:#d7e4f1}
 .player-headtitle{gap:12px}
 .player-icon{background:linear-gradient(140deg,#e8f4ff,#dbe8ff);color:var(--blue);width:42px;height:42px;border-radius:14px;font-size:23px}
-.overline{color:#627895;font-size:11px;letter-spacing:.5px}
+.overline{color:#526884;font-size:11px;letter-spacing:.5px}
 .player-name{color:var(--ink);font-size:17px;font-weight:800;margin-top:3px;max-width:100%}
 .player-tag{background:#e5f5ec;color:#17654a;border:0;border-radius:30px;font-size:11px;font-weight:750;letter-spacing:0;padding:7px 12px}
 .stage{background:radial-gradient(ellipse at 50% 18%,#284774,#111f3e 60%,#0a1328);min-height:0;aspect-ratio:16/9;isolation:isolate}
-.stage::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 110% 105%,transparent 0 24px,#ffffff0d 25px,transparent 26px);pointer-events:none;z-index:-1}
+.stage::before{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#87bdff11,transparent);pointer-events:none;z-index:-1}
 .stage video,.stage img{z-index:1}.stage-placeholder{color:#c4d4ed;max-width:440px;padding:22px}
 .stage-badge{width:74px;height:74px;border:1px solid #73a5f27a;border-radius:24px;background:linear-gradient(135deg,#4b90ed55,#61c4ff24);color:#fff;box-shadow:0 14px 40px #0004;font-size:35px}
 .stage-placeholder h2{font-size:clamp(17px,2.4vw,23px);font-weight:760;letter-spacing:-.5px;color:white;margin:0 0 8px}.stage-placeholder p{font-size:14px;line-height:1.55}
@@ -172,14 +172,14 @@ button:disabled{opacity:.44}
 .search{height:46px;padding:0 12px;gap:9px;margin:0 0 12px;box-shadow:0 2px 4px #16315905}
 .search span{color:#647eaa;font-size:23px}
 .search input{color:var(--ink);font-size:16px}
-.search input::placeholder,.field-input::placeholder,.field-area::placeholder{color:#7186a0}
+.search input::placeholder,.field-input::placeholder,.field-area::placeholder{color:#526884}
 .search:focus-within{box-shadow:0 0 0 3px #398bff30;border-color:#398bff}
 .search input:focus-visible{outline:none}
 .channels-grid{max-height:min(60dvh,590px);padding:2px 2px 6px;gap:8px;scrollbar-width:thin;scrollbar-color:#c2d4f0 transparent}
 .channel{border:1px solid #e0e9f8;background:#f7faffc9;border-radius:17px;padding:9px;gap:12px;min-height:76px;transition:background .15s,border-color .15s}
 .channel:hover{background:#edf4ff;border-color:#bdd7ff}
 .channel.selected{background:#dceaff;border-color:#77a8ff;box-shadow:inset 0 0 0 1px #b2d1ff}
-.channel-preview{flex:0 0 96px;width:96px;border-radius:12px;background:#e7effe;color:#536b93;font-size:11px;border:1px solid #dde7f7}
+.channel-preview{flex:0 0 96px;width:96px;border-radius:12px;background:#e7effe;color:#425a7c;font-size:11px;border:1px solid #dde7f7}
 .channel-preview img{background:#f0f5ff;padding:5px}
 .channel-preview .preview-badge{padding:1px;background:white}
 .channel-name{color:var(--ink);font-size:15px;font-weight:750;line-height:1.25;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -194,7 +194,7 @@ button:disabled{opacity:.44}
 .modal h2{color:var(--ink);letter-spacing:-.5px}.modal h3{color:var(--ink);font-size:16px}.modal-lead,.helper,.modal-foot small{color:var(--muted);font-size:13px;line-height:1.55}
 .tabs{gap:6px;background:#e5edfb;border-radius:22px;padding:5px;margin:20px 0 16px}
 .tab{color:var(--muted);background:transparent;border:0;border-radius:17px;padding:11px 5px;font-size:14px}
-.tab.active{color:white;background:linear-gradient(145deg,#398bff,#1554eb);box-shadow:0 5px 12px #1259ff29}
+.tab.active{color:white;background:linear-gradient(145deg,#225fd7,#1247c7);box-shadow:0 5px 12px #1259ff29}
 .field-label{color:#526884;font-size:14px}.field-area{min-height:150px;font:14px ui-monospace,Consolas,monospace;line-height:1.55}
 .field-input:focus,.field-area:focus{border-color:#398bff}
 .file-zone{background:#e9f2ff;border:1px dashed #8faee1;border-radius:18px;color:var(--ink)}
@@ -266,7 +266,7 @@ button:disabled{opacity:.44}
 .theme-switch button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:42px;min-height:36px;padding:7px 11px;border:0;border-radius:19px;background:transparent;color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap}
 .theme-switch button svg{width:17px;height:17px;flex:none}
 .theme-switch button:hover{background:#e5efff;color:#1554eb}
-.theme-switch button[aria-pressed="true"]{color:white;background:linear-gradient(145deg,#398bff,#1554eb);box-shadow:0 3px 8px #1259ff29}
+.theme-switch button[aria-pressed="true"]{color:white;background:linear-gradient(145deg,#225fd7,#1247c7);box-shadow:0 3px 8px #1259ff29}
 :root[data-theme="dark"]{
  color-scheme:dark;color:#edf3ff;background:#091224;
  --ink:#edf3ff;--muted:#afc0dc;--blue:#8db8ff;--accent:#8db8ff;--line:#293b57;--surface:#172339e8;--soft:#233957;
@@ -276,7 +276,7 @@ button:disabled{opacity:.44}
 [data-theme="dark"] .theme-switch,[data-theme="dark"] .view-nav{background:#17243bea;border-color:#344967}
 [data-theme="dark"] .view-nav .nav-pill:not([aria-current="page"]),[data-theme="dark"] .theme-switch button:not([aria-pressed="true"]){color:var(--muted)}
 [data-theme="dark"] .view-nav .nav-pill:hover,[data-theme="dark"] .theme-switch button:hover{background:#293f5c;color:#d0e3ff}
-[data-theme="dark"] .view-nav .nav-pill[aria-current="page"],[data-theme="dark"] .theme-switch button[aria-pressed="true"],[data-theme="dark"] .btn-primary,[data-theme="dark"] .tab.active{background:linear-gradient(145deg,#337fe8,#1955d9);color:white}
+[data-theme="dark"] .view-nav .nav-pill[aria-current="page"],[data-theme="dark"] .theme-switch button[aria-pressed="true"],[data-theme="dark"] .btn-primary,[data-theme="dark"] .tab.active{background:linear-gradient(145deg,#2161d7,#1748bc);color:white}
 [data-theme="dark"] .player-card,[data-theme="dark"] .panel{border-color:#354964;background:var(--surface)}
 [data-theme="dark"] .player-header,[data-theme="dark"] .play-info,[data-theme="dark"] .source-row,[data-theme="dark"] .modal-foot,[data-theme="dark"] .addon-row{border-color:#344561}
 [data-theme="dark"] .player-icon{background:#233b5d;color:#a4cdff}
@@ -468,6 +468,69 @@ button:disabled{opacity:.44}
  #iptvView>section:first-child{position:static}
 }
 
+
+/* Inputs, feedback, and keyboard navigation */
+#favoriteCurrent svg{width:19px;height:19px}
+#favoriteCurrent[aria-pressed=true] svg{fill:currentColor}
+#iptvView .player-actions .btn{min-height:44px;padding:9px 11px}
+#favoriteCurrent{min-width:44px}
+.link-actions{display:flex;gap:6px;padding:0 14px 12px;flex-wrap:wrap}
+#techInfo summary{min-height:38px;line-height:1.6}
+#techInfo .link-actions button{min-height:42px}
+.monogram{font-size:15px;letter-spacing:.02em}
+.signal-note{display:block;font-size:12px;line-height:1.45;color:var(--muted);margin-top:2px}
+.signal-note:empty{display:none}
+#stageError{overflow-wrap:anywhere}
+#stage:not(:fullscreen) .stage-placeholder{max-height:100%;overflow:auto}
+#sourceSummary:empty{display:none}
+#optionsButton,#refreshMatches,.more,.tab{min-height:44px}
+#iptvView .search:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+#mobileCategory{font-size:16px;min-height:42px}
+#iptvView .match-card .channel-group{overflow-wrap:anywhere}
+#iptvView .match-card .match-picker{width:calc(100% - 6px)}
+:root{caret-color:var(--ink)}
+::selection{color:white;background:#214fa9}
+#iptvView .channel-preview{background:#e5efff;border:0;color:#32508a}
+[data-theme=dark] #iptvView .channel-preview{background:#253e62;color:#d7e6ff}
+#iptvView .channel-preview img.preview-logo{padding:4px}
+#iptvView .channel-preview canvas{width:100%;height:100%;object-fit:cover}
+#iptvView .stage-error{background:#41182aee;color:#fff;left:12px;right:12px;bottom:12px;max-height:calc(100% - 24px)}
+#iptvView .player-card:has(#stageError:not([hidden])) #retryBtn{background:#154dbb;color:#fff}
+#iptvView .player-actions{gap:6px}
+#fullscreenBtn{margin-left:auto}
+#iptvView.football-view #listMeta:has(#visibleCount:empty){display:none}
+#iptvView .channel.selected+.channel::before,#iptvView .channel.selected::before{display:none}
+#iptvView .channel-preview .preview-badge{border-radius:4px}
+#iptvView .channel-data{min-width:0}
+#iptvView .quick:focus-visible{outline-color:white}
+#listTools button{min-height:44px}
+#iptvView .player-header{gap:8px}
+#playerCaption{overflow-wrap:anywhere}
+#iptvView .match-picker option{background:Canvas;color:CanvasText}
+#iptvView .play-source{white-space:normal;overflow-wrap:anywhere}
+#iptvView .stage:fullscreen{height:100%;width:100%;max-height:none}
+#iptvView .match-card .match-picker{width:calc(100% - 6px)}
+#iptvView .stage-badge{box-shadow:none}
+#iptvView .channel{cursor:default}
+#iptvView .panel-head>div{min-width:0}
+#iptvView .channel.selected .channel-name{color:var(--ink)}
+#iptvView .channel-data .signal-note{font-variant-numeric:tabular-nums}
+#iptvView #listTools .helper{color:var(--muted)}
+#iptvView #playerCard:focus-visible{outline:2px solid var(--blue)}
+#iptvView .player-actions #favoriteCurrent{padding-inline:10px}
+#iptvView .player-actions .btn{font-size:13px}
+#autoInfo{color:var(--muted)}
+dialog#importModal{margin:auto;padding:0;width:min(680px,94vw);max-width:none;max-height:90dvh;height:fit-content;background:transparent;border:0;color:var(--ink);border-radius:22px;overscroll-behavior:contain}
+#importModal[open]{display:block}
+#importModal::backdrop{background:#0819368c;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+#importModal.manage :is(.modal-lead,.tabs,.tab-section),#importModal:not(.manage) :is(#sourcesTitle,#sourceList,#relayList){display:none}
+#swapSourcePanel{margin-top:14px}
+#importFeedback{font-size:14px;line-height:1.5;padding:10px 0;color:var(--ink);overflow-wrap:anywhere}
+#dropZone{width:100%;cursor:pointer}
+#dropZone .helper{display:block}
+@media(max-width:380px){#iptvView .player-actions .btn{font-size:12px;padding-inline:7px}.modal .tabs .tab{padding-inline:6px}}
+
 </style>
 </head>
 <body>
@@ -495,11 +558,11 @@ button:disabled{opacity:.44}
           <div class="stage" id="stage"><video id="video" controls playsinline preload="none" hidden></video><img id="snapshot" alt="Ảnh camera" hidden /><div class="stage-placeholder" id="stagePlaceholder"><div class="stage-badge"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 4.8a1.5 1.5 0 0 1 2.25-1.3l12 7.2a1.5 1.5 0 0 1 0 2.6l-12 7.2A1.5 1.5 0 0 1 6 19.2z"/></svg></div><h2 id="stagePrompt">Chọn kênh để xem</h2><div id="quickPicks"></div></div><div class="stage-error" id="stageError" role="alert" hidden></div></div>
           <div id="playProgress" role="status" hidden></div>
           <div id="sourcePicker"><label for="serverSelect" id="serverTitle">Nguồn phát</label>          <select id="serverSelect" aria-label="Chọn máy chủ" hidden></select>
-          <label id="holdLabel" hidden title="Giữ server hiện tại"><input id="holdServer" type="checkbox" aria-label="Giữ server hiện tại" aria-describedby="holdHint">Giữ máy chủ này</label><small id="holdHint">Khi tắt, tự chuyển nếu nguồn lỗi.</small>
+          <label id="holdLabel" hidden title="Giữ server hiện tại"><input id="holdServer" type="checkbox" aria-label="Giữ server hiện tại" aria-describedby="holdHint">Giữ máy chủ này</label><small id="holdHint">Bỏ chọn để tự đổi khi gặp lỗi.</small>
 </div>
           <div class="player-actions"><button id="backToList" class="btn btn-sm">Danh sách</button><a id="auraLink" class="btn btn-soft btn-sm" href="https://auraflix.vip/tv-flix" target="_blank" rel="noopener noreferrer" hidden>Mở AuraFlix ↗</a>
-          <button class="btn btn-soft btn-sm" id="drmOpen" hidden>ClearKey</button><button class="btn btn-soft btn-sm" id="retryBtn" disabled>Thử lại</button><button class="btn btn-soft btn-sm" id="favoriteCurrent" disabled>Yêu thích</button><button class="btn btn-soft btn-sm" id="copyCurrent" disabled>Sao chép liên kết</button><button class="btn btn-soft btn-sm" id="relayOpen" hidden>Trung chuyển</button><button class="btn btn-soft btn-sm" id="vlcFile" title="Tải tệp chứa URL gốc để mở bằng VLC" hidden>VLC (.m3u)</button><span class="spacer"></span><button class="btn btn-soft btn-sm" id="openCurrent" disabled>Mở liên kết</button><button class="btn btn-soft btn-sm" id="fullscreenBtn" disabled>Toàn màn hình</button></div>
-          <details id="techInfo"><summary>Thông tin nguồn phát</summary><div class="play-info"><div class="info-left"><div class="play-group" id="playerGroup">Chưa chọn kênh</div><div class="play-source" id="playerUrl"></div></div><div style="font-size:11px;color:#8fa2ba;white-space:nowrap" id="playMode">—</div></div>
+          <button class="btn btn-soft btn-sm" id="drmOpen" hidden>ClearKey</button><button class="btn btn-soft btn-sm" id="retryBtn" disabled>Thử lại</button><button class="btn btn-soft btn-sm" id="favoriteCurrent" disabled>Yêu thích</button><button class="btn btn-soft btn-sm" id="relayOpen" hidden>Trung chuyển</button><button class="btn btn-soft btn-sm" id="fullscreenBtn" disabled>Toàn màn hình</button></div>
+          <details id="techInfo"><summary>Thông tin và liên kết</summary><div class="link-actions"><button class="btn btn-soft btn-sm" id="copyCurrent" disabled>Sao chép liên kết</button><button class="btn btn-soft btn-sm" id="vlcFile" title="Tải tệp chứa URL gốc để mở bằng VLC" hidden>VLC (.m3u)</button><button class="btn btn-soft btn-sm" id="openCurrent" disabled>Mở liên kết</button></div><div class="play-info"><div class="info-left"><div class="play-group" id="playerGroup">Chưa chọn kênh</div><div class="play-source" id="playerUrl"></div></div><div style="font-size:11px;color:#8fa2ba;white-space:nowrap" id="playMode">—</div></div>
           <dl id="mediaInfo" aria-label="Thông tin kỹ thuật" hidden></dl></details>
         </article>
       </section>
@@ -557,13 +620,13 @@ button:disabled{opacity:.44}
   </main>
 </div>
 <div class="toast-area" id="toastArea" role="status" aria-live="polite"></div>
-<div class="modal-bg" id="importModal" role="dialog" aria-modal="true" aria-label="Thêm nguồn phát">
+<dialog class="modal-bg" id="importModal" aria-labelledby="modalTitle">
   <div class="modal">
-    <div class="modal-header"><div><h2>Thêm nguồn phát</h2><p class="modal-lead">Nhập URL playlist, stream đơn lẻ, dán nội dung hoặc tải tệp. Không cần cài đặt máy chủ.</p></div><button class="btn btn-icon" id="closeModal" aria-label="Đóng">×</button></div>
-    <div class="tabs"><button class="tab active" data-tab="url">🔗 Link URL</button><button class="tab" data-tab="paste">▤ Dán nội dung</button><button class="tab" data-tab="file">↑ Chọn file</button></div>
+    <div class="modal-header"><div><h2 id="modalTitle">Thêm nguồn phát</h2><p class="modal-lead">Nhập URL playlist, stream đơn lẻ, dán nội dung hoặc tải tệp. Không cần cài đặt máy chủ.</p></div><button class="btn btn-icon" id="closeModal" aria-label="Đóng">×</button></div>
+    <div id="importFeedback" role="status" hidden></div><div class="tabs"><button class="tab active" data-tab="url">Liên kết</button><button class="tab" data-tab="paste">Dán nội dung</button><button class="tab" data-tab="file">Chọn tệp</button></div>
     <div class="tab-section active" data-section="url"><label class="field-label" for="playlistUrl">URL M3U, JSON hoặc link stream</label><input id="playlistUrl" class="field-input" type="url" placeholder="https://example.com/playlist.m3u hoặc live.m3u8"/><label class="field-label" for="urlMode">Kiểu nguồn</label><select id="urlMode" class="field-input"><option value="auto">Tự nhận diện</option><option value="playlist">Playlist M3U / JSON</option><option value="stream">Stream trực tiếp</option><option value="image">Ảnh camera (JPEG / PNG)</option></select><p class="helper">Với URL playlist, máy chủ cần bật CORS cho trình duyệt. URL <b>.m3u8</b> thường là stream HLS. Khi link không có đuôi rõ ràng, hãy chọn kiểu nguồn thủ công.</p><button id="importUrlBtn" class="btn btn-primary">＋ Thêm từ URL</button></div>
     <div class="tab-section" data-section="paste"><label class="field-label" for="pasteContent">Nội dung M3U hoặc JSON</label><textarea id="pasteContent" class="field-area" placeholder="#EXTM3U\n#EXTINF:-1 group-title=&quot;Tin tức&quot;,Kênh mẫu\nhttps://example.com/live.m3u8\n\nhoặc JSON: [{&quot;name&quot;:&quot;Kênh 1&quot;,&quot;url&quot;:&quot;https://...&quot;}] "></textarea><label class="field-label" for="pasteLabel">Tên nguồn</label><input id="pasteLabel" class="field-input" value="Danh sách dán"/><p class="helper">Có thể dùng JSON với các trường: name/title, url/stream/hls/m3u8, group/category, logo.</p><button id="importPasteBtn" class="btn btn-primary">＋ Thêm danh sách</button></div>
-    <div class="tab-section" data-section="file"><label class="field-label">Tải playlist từ máy tính hoặc điện thoại</label><div class="file-zone" id="dropZone"><div style="font-size:31px;margin-bottom:9px">⇪</div><strong>Kéo thả file vào đây hoặc nhấp để chọn</strong><p class="helper">Chấp nhận .m3u, .m3u8, .json, .txt</p></div><input type="file" id="fileInput" accept=".m3u,.m3u8,.json,.txt,application/json,audio/x-mpegurl" hidden/><p class="helper">Tệp M3U trên máy có thể nhập mà không bị chặn CORS khi tải playlist. Tuy nhiên từng stream vẫn cần tương thích với trình duyệt.</p></div>
+    <div class="tab-section" data-section="file"><label class="field-label">Tải playlist từ máy tính hoặc điện thoại</label><button type="button" class="file-zone" id="dropZone"><strong>Chọn tệp hoặc kéo thả vào đây</strong><span class="helper">M3U, M3U8, JSON hoặc TXT</span></button><input type="file" id="fileInput" accept=".m3u,.m3u8,.json,.txt,application/json,audio/x-mpegurl" hidden/><p class="helper">Tệp M3U trên máy có thể nhập mà không bị chặn CORS khi tải playlist. Tuy nhiên từng stream vẫn cần tương thích với trình duyệt.</p></div>
     <details id="relayList">
       <summary>Danh sách trung chuyển HTTP</summary>
       <p class="helper">Chỉ chọn nguồn MPEG-TS bạn được phép phát công khai. Danh sách mới thay thế toàn bộ danh sách cũ.</p>
@@ -573,10 +636,11 @@ button:disabled{opacity:.44}
       <span id="relayCount" role="status"></span>
       <textarea id="relayOutput" class="field-area" readonly hidden aria-label="Danh sách SOURCE_URLS"></textarea>
     </details>
-    <h3>Danh sách nguồn đã thêm</h3><div class="source-list" id="sourceList"></div>
+    <h3 id="sourcesTitle">Nguồn đã thêm</h3><div class="source-list" id="sourceList"></div>
+    <button class="btn" id="swapSourcePanel">Quản lý nguồn</button>
     <div class="modal-foot"><small>Lưu ý: URL có token riêng tư sẽ được lưu trong bộ nhớ trình duyệt nếu lưu danh sách kênh.</small><button class="btn btn-soft" id="doneModal">Đóng</button></div>
   </div>
-</div>
+</dialog>
 <dialog id="drmBox" aria-labelledby="drmTitle">
   <form id="drmForm" autocomplete="off">
     <h2 id="drmTitle">ClearKey · MPEG-DASH</h2>
@@ -608,7 +672,13 @@ let sources = [], favorites = new Set(), channels = [], active = null, filter = 
 
 function safeGet(k, fallback) { try { const v = localStorage.getItem(k); return v === null ? fallback : JSON.parse(v); } catch { return fallback; } }
 function persist() { try { localStorage.setItem(STORAGE, JSON.stringify(sources)); localStorage.setItem(FAVORITES, JSON.stringify([...favorites])); } catch { showToast('Không thể lưu hết dữ liệu (trình duyệt có thể đã đầy bộ nhớ). Danh sách hiện tại vẫn sử dụng được.', 'warn'); } }
-function showToast(message, kind='ok') { const div = document.createElement('div'); div.className = 'toast'+(kind==='ok'?'':' '+kind); div.textContent = message; $('toastArea').replaceChildren(div); setTimeout(()=>div.remove(), kind==='ok'?2200:4200); }
+function showToast(message, kind='ok') {
+  if($('importModal').open && kind!=='ok'){
+    $('importFeedback').hidden=false;
+    $('importFeedback').textContent=message;
+    $('importModal').scrollTop=0;
+    return;
+  } const div = document.createElement('div'); div.className = 'toast'+(kind==='ok'?'':' '+kind); div.textContent = message; $('toastArea').replaceChildren(div); setTimeout(()=>div.remove(), kind==='ok'?2200:4200); }
 function isHttpLink(v){return /^https?:\/\//i.test(String(v||'').trim());}
 function safeUrl(value, base) { if(typeof value!=='string') return ''; let v=value.trim(); if(!v) return ''; try{const out=new URL(v,base||window.location.href);return /^https?:$/.test(out.protocol)?out.href:'';}catch{return '';} }
 function lastName(url) {try {const u = new URL(url);return decodeURIComponent(u.pathname.split('/').filter(Boolean).pop()||u.hostname).slice(0,72);}catch{return 'Stream mới';}}
@@ -910,9 +980,10 @@ function renderNav(){scheduleInfo();const cnt=counts();const sel=$('mobileCatego
   for(const [name,n] of groups()){const id='group:'+name;option(id,name+' ('+n+')',categories);}
   if(![...sel.options].some(o=>o.value===filter))filter='all';sel.value=filter;
   updateNavigation();
-  $('sourceSummary').textContent= sources.length?`${sources.filter(source => source.enabled !== false).length}/${sources.length} nguồn đang bật · ${channels.length.toLocaleString('vi-VN')} kênh`:'Chưa có playlist. Hãy thêm nguồn để bắt đầu.';
+  $('sourceSummary').textContent=sources.length? sources.filter(s=>s.enabled!==false).length+'/'+sources.length+' nguồn đang bật':catalogState==='loading'?'Đang tải…':'Chưa thêm nguồn';
 }
-// Results last for the lifetime of this page, including changes of filter or source.
+// Recheck cached statuses after ten minutes, including after a background pause.
+const previewAge=10*60*1000;
 const statusKey = url => 'streamhub.signal.v1:' + webMediaUrl(url);
 let storageWarningShown = false;
 const retrying = new Set();
@@ -933,16 +1004,54 @@ function queuePreviews() {
   for (const [url, cancel] of runningPreviews) {
     if (!enabled.has(url)) cancel();
   }
-  for (const [url, channel] of enabled) {
-    if (!previews.has(url)) {
-      const saved = safeGet(statusKey(url), null);
-      previews.set(url, {channel, status: saved === 'ok' || saved === 'error' ? saved : 'pending'});
-    } else previews.get(url).channel = channel;
-    if (previews.get(url).status === 'pending') previewQueue.push(previews.get(url));
+  for(const url of previews.keys())if(!enabled.has(url))previews.delete(url);
+  for(const [url,channel] of enabled){
+    const old=previews.get(url)||safeGet(statusKey(url),null);
+    const fresh=old?.checkedAt && Date.now()-old.checkedAt<previewAge && ['ok','error'].includes(old.status);
+    if(runningPreviews.has(url))continue;
+    previews.set(url,fresh?{...old,channel}:{channel,status:'pending'});
   }
-  previewQueue.reverse();
-  queueMicrotask(pumpPreviews);
+  schedulePreviews();
 }
+
+// Prioritize the rows in view. Do not download a full catalogue of videos on startup.
+let previewFrame=0;
+function schedulePreviews(){
+  if(previewFrame)return;
+  previewFrame=requestAnimationFrame(()=>{
+    previewFrame=0;
+    if(document.hidden||$('iptvView').hidden)return;
+    const list=$('channelsList');
+    const box=list.getBoundingClientRect(),top=Math.max(box.top,0)-120,bottom=Math.min(box.bottom,innerHeight)+120;
+    const wanted=new Set(retrying);
+    for(const row of list.querySelectorAll('.channel')){
+      const rect=row.getBoundingClientRect();
+      if(rect.bottom<top||rect.top>bottom||row.item.sourceId==='thtt')continue;
+      const available=serversFor(row.item);
+      const state=channelPreview(row.item);
+      if(state?.status==='ok' && Date.now()-state.checkedAt<previewAge)continue;
+      for(const {url} of available)wanted.add(url);
+    }
+    if(filter==='signal'||filter==='no-signal'){
+      for(const url of previews.keys())wanted.add(url);
+    }
+    previewQueue=[];
+    for(const url of wanted){
+      const state=previews.get(url);
+      if(!state||state.status==='checking')continue;
+      if(state.checkedAt && Date.now()-state.checkedAt>=previewAge){
+        state.status='pending';state.frame=null;state.checkedAt=0;
+      }
+      if(state.status==='pending')previewQueue.push(state);
+    }
+    previewQueue.reverse();
+    pumpPreviews();
+  });
+}
+$('channelsList').addEventListener('scroll',schedulePreviews,{passive:true});
+window.addEventListener('scroll',schedulePreviews,{passive:true});
+window.addEventListener('resize',schedulePreviews);
+setInterval(schedulePreviews,60000);
 
 function channelPreview(channel) {
   const states = serversFor(channel).map(({url}) => previews.get(url));
@@ -994,10 +1103,11 @@ function probePreview(state) {
     if (!photo) media.load();
     runningPreviews.delete(channel.url);
     state.status = status === 'cancel' ? 'pending' : status;
+    state.checkedAt=status==='cancel'?0:Date.now();
     for (const [tile, owner] of previewTiles.get(channel.url) || []) paintPreview(tile, channelPreview(owner));
     retrying.delete(channel.url);
     if (status !== 'cancel') {
-      try { localStorage.setItem(statusKey(channel.url), JSON.stringify(status)); }
+      try { localStorage.setItem(statusKey(channel.url), JSON.stringify({status,checkedAt:state.checkedAt})); }
       catch { if (!storageWarningShown) { storageWarningShown = true; showToast('Trình duyệt không lưu được kết quả kiểm tra kênh.', 'warn'); } }
       updateSignalCount();
       if (filter === 'signal' || filter === 'no-signal') renderList();
@@ -1059,22 +1169,34 @@ function pumpPreviews() {
   if (document.hidden || $('iptvView').hidden) return;
   while (runningPreviews.size < 3 && previewQueue.length) {
     const state = previewQueue.pop();
+    if(!retrying.has(state.channel.url)&&state.channel.servers?.some(s=>previews.get(s.url)?.status==='ok'))continue;
     if (state.status === 'pending') probePreview(state);
   }
 }
-document.addEventListener('visibilitychange', pumpPreviews);
+document.addEventListener('visibilitychange', schedulePreviews);
 
 function paintPreview(tile, state) {
+  if(!state)return;
+  const stamp=state.checkedAt?new Date(state.checkedAt).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'}):'';
+  const status=state.status==='ok'?'Có hình':state.status==='error'?'Chưa có hình':'Chờ kiểm tra';
+  tile.title=status+(stamp?' · '+stamp:'');
+  tile.setAttribute('aria-label',tile.title);
   if (state.frame) {
     const copy = state.frame.cloneNode();
     copy.getContext('2d').drawImage(state.frame, 0, 0);
     tile.replaceChildren(copy);
-  } else tile.textContent = state.status === 'ok' ? 'Signal' : state.status === 'error' ? 'No signal' : 'Chờ kiểm tra…';
-  if (state.status === 'ok' && tile.dataset.logo) {
+  } else {
+    const title=tile.dataset.name.trim().split(/\s+/).filter(Boolean);
+    const letters=(title.length>1?title.slice(0,2).map(t=>Array.from(t)[0]).join(''):Array.from(title[0]||'TV').slice(0,3).join('')).toLocaleUpperCase('vi');
+    tile.replaceChildren(element('b','monogram',letters));
+  }
+  const hint=tile.closest('.tune')?.querySelector('.signal-note');
+  if(hint)hint.textContent=stamp?status+' · '+stamp:'';
+  if (tile.dataset.logo) {
     const logo = document.createElement('img');
     logo.alt = 'Logo ' + tile.dataset.name;
     logo.className = state.frame ? 'preview-badge' : 'preview-logo';
-    logo.loading = 'lazy';
+    logo.loading = 'lazy';logo.referrerPolicy='no-referrer';
     logo.onerror = () => logo.remove();
     logo.src = tile.dataset.logo;
     tile.append(logo);
@@ -1178,8 +1300,10 @@ function makeRow(c){
       picker.onchange=()=>selectChannel({...c,url:picker.value});
     }else data.append(element('span','channel-group',c.servers[0].name));
   }else{
-    tune.append(channelThumbnail(c));
-    data.append(name,element('span','channel-group',c.group));
+    const tile=channelThumbnail(c);
+    tune.append(tile);
+    const signal=element('span','signal-note',tile.title.includes('·')?tile.title:'');
+    data.append(name,element('span','channel-group',c.group),signal);
   }
   tune.append(data);
   tune.onclick=()=>selectChannel(picker?.value?{...c,url:picker.value}:c);
@@ -1260,7 +1384,7 @@ function renderList(){
   previewTiles.clear();
   $('resultCount').textContent=result.length.toLocaleString('vi-VN');
   $('visibleCount').textContent=result.length>pageSize?Math.min(limit,result.length).toLocaleString('vi-VN')+' / '+result.length.toLocaleString('vi-VN'):'';
-  if(!active)quickPicks(football,result);
+  quickPicks(football,result);
   updateRecent();
   const fragment=document.createDocumentFragment();
   if(!result.length)fragment.append(emptyState(football,q));
@@ -1274,6 +1398,7 @@ function renderList(){
     fragment.append(more);
   }
   list.replaceChildren(fragment);
+  schedulePreviews();
   syncRows();
   list.scrollTop=prev;
   if(focused&&!changed){
@@ -1598,7 +1723,12 @@ function stopPlayer(){clearPlayback();active=null;showMediaInfo();$('stagePlaceh
 function renderPlayerButtons(){
   $('iptvView').toggleAttribute('data-idle',!active);
   if(!active)$('playProgress').hidden=true;
-  for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active)$('favoriteCurrent').textContent=(isFavorite(active)?'Đã yêu thích':'Yêu thích');
+  for(const id of ['retryBtn','favoriteCurrent','copyCurrent','openCurrent','fullscreenBtn'])$(id).disabled=!active;if(active){
+  const fav=$('favoriteCurrent');
+  fav.title=isFavorite(active)?'Bỏ yêu thích':'Thêm vào yêu thích';
+  fav.setAttribute('aria-label',fav.title);
+  fav.replaceChildren($('heartIcon').content.cloneNode(true));
+}
   updateRecent();
   $('techInfo').hidden=!active;
   $('favoriteCurrent').setAttribute('aria-pressed',String(!!active&&isFavorite(active)));
@@ -1641,7 +1771,7 @@ function stageError(message) {
     .find(server => !attemptedMediaUrls.has(webMediaUrl(server.url)));
   if (next && !$('holdServer').checked) {
     queueMicrotask(() => {
-      if (active !== failed) return;
+      if (active !== failed || $('holdServer').checked) return;
       
       playChannel({...failed, url:next.url}, attemptedMediaUrls);
     });
@@ -1649,15 +1779,16 @@ function stageError(message) {
   }
   $('playProgress').hidden=true;
   const error = $('stageError');
-  error.textContent = servers.length > 1 && !$('holdServer').checked && attemptedMediaUrls.size > 1 ? 'Đã thử tất cả server của kênh. ' + message : message;
+  error.textContent = servers.length > 1 && !$('holdServer').checked && attemptedMediaUrls.size > 1 ? 'Đã thử mọi máy chủ. ' + message : message;
   error.hidden = false;
-  $('playerCaption').textContent = 'KHÔNG PHÁT ĐƯỢC';
+  $('playerCaption').textContent = 'Không phát được';
 }
 function playNative(url){
   const v=$('video'), owner=active;
   v.hidden=false;v.src=url;v.load();
   v.play()?.catch(err=>{
     if(owner===active && err.name==='NotAllowedError') {
+      clearTimeout(startTimer);
       $('playProgress').hidden=false;
       $('playProgress').textContent='Nhấn Phát trên video để bắt đầu.';
     }
@@ -1682,8 +1813,8 @@ function playChannel(c, attempts = new Set(), relay = null){
   const tried=serversFor(c).filter(server=>attempts.has(webMediaUrl(server.url))).length;
   $('playProgress').hidden=total<2;
   $('playProgress').textContent='Đang thử máy chủ '+tried+'/'+total+'…';
-  if(active?.key!==c.key)$('holdServer').checked=false;
-  active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='ĐANG TẢI KÊNH';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();syncRows();
+  if(active?.key!==c.key){$('holdServer').checked=false;$('techInfo').open=false;}
+  active=c;showMediaInfo();$('stagePlaceholder').hidden=true;$('playerName').textContent=c.name;$('playerCaption').textContent='Đang tải';$('playerGroup').textContent=c.group+' · '+c.sourceName;$('playerUrl').textContent=c.url;$('playerUrl').title=c.url;$('playerTag').textContent=c.kind==='image'?'CAMERA':'LIVE';$('playMode').textContent=c.kind==='image'?'ẢNH':'VIDEO';renderPlayerButtons();syncRows();
   if(c.kind==='image'){const img=$('snapshot');img.hidden=false;let tick=()=>{if(active?.key!==c.key)return;try{const u=new URL(mediaUrl);u.searchParams.set('_streamhub_ts',Date.now());img.src=u.toString();}catch{img.src=mediaUrl;}};img.onerror=()=>stageError('Không tải được ảnh camera. Có thể link đã hết hạn, bị chặn hoặc yêu cầu cookie/đăng nhập.');img.onload=()=>{showMediaInfo();$('stageError').hidden=true;$('playerCaption').textContent='ĐANG CẬP NHẬT ẢNH';};tick();photoTimer=setInterval(tick,10000);return;}
   const video=$('video');video.hidden=false;
   watchStart();
@@ -1731,8 +1862,8 @@ function playChannel(c, attempts = new Set(), relay = null){
 function bindVideo(video) {
   video.addEventListener('loadeddata',()=>{if (video === $('video')) clearTimeout(startTimer);});
   for (const event of ['loadedmetadata','resize','playing']) video.addEventListener(event,showMediaInfo);
-  video.addEventListener('playing',()=>{if(video!==$('video'))return;clearTimeout(startTimer);$('stageError').hidden=true;$('playProgress').hidden=true;$('playerCaption').textContent='ĐANG PHÁT';});
-  video.addEventListener('error',()=>{if(video!==$('video')||shakaPlayer)return;if(!active||$('video').hidden)return;const code=$('video').error?.code;if(!code||code===1)return;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được dữ liệu. Kiểm tra link stream, CORS và kết nối mạng.','Không giải mã được stream.','Định dạng/codec không được trình duyệt hỗ trợ.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
+  video.addEventListener('playing',()=>{if(video!==$('video'))return;clearTimeout(startTimer);$('stageError').hidden=true;$('playProgress').hidden=true;$('playerCaption').textContent='Đang phát';});
+  video.addEventListener('error',()=>{if(video!==$('video')||shakaPlayer)return;if(!active||$('video').hidden)return;const code=$('video').error?.code;if(!code||code===1)return;if((code===2||code===4)&&webMediaUrl(active.url)!==active.url){stageError(httpsStreamError);return;}const message=['','Tải video bị hủy.','Không tải được video. Kiểm tra kết nối rồi nhấn Thử lại.','Không giải mã được stream.','Trình duyệt không đọc được video. Hãy thử nguồn khác hoặc mở bằng VLC.'][$('video').error?.code||0]||'Lỗi phát video.';stageError(message);});
 }
 bindVideo($('video'));
 $('retryBtn').addEventListener('click',()=>{if(active)playChannel(active);});$('favoriteCurrent').addEventListener('click',()=>{if(active)toggleFavorite(active);});
@@ -1763,9 +1894,38 @@ $('auraLink').addEventListener('click', () => {
 });
 $('openCurrent').addEventListener('click',()=>{if(active)window.open(active.url,'_blank','noopener,noreferrer');});
 $('fullscreenBtn').addEventListener('click',()=>{const stage=$('stage');if(stage.requestFullscreen)stage.requestFullscreen().catch(()=>showToast('Không thể chuyển chế độ toàn màn hình.', 'warn'));});
-function modal(open){$('importModal').classList.toggle('open',open);if(open)renderSources();}
-$('openImport').addEventListener('click',()=>modal(true));$('manageSources').addEventListener('click',()=>modal(true));$('closeModal').addEventListener('click',()=>modal(false));$('doneModal').addEventListener('click',()=>modal(false));$('importModal').addEventListener('click',e=>{if(e.target===$('importModal'))modal(false);});document.addEventListener('keydown',e=>{if(e.key==='Escape')modal(false);if(e.key==='/'&& !$('iptvView').hidden&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('searchInput').focus();}});
-document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('.tab-section').forEach(x=>x.classList.toggle('active',x.dataset.section===tab.dataset.tab));}));
+let modalOpener;
+function modal(open,manage=false){
+  const d=$('importModal');
+  if(!open){d.close();return}
+  if(!d.open)modalOpener=document.activeElement;
+  d.classList.toggle('manage',manage);
+  $('modalTitle').textContent=manage?'Quản lý nguồn':'Thêm nguồn phát';
+  $('swapSourcePanel').textContent=manage?'Thêm nguồn':'Quản lý nguồn';
+  $('importFeedback').hidden=true;
+  renderSources();
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+  (manage?d.querySelector('.source-toggle input')||$('swapSourcePanel'):d.querySelector('.tab-section.active input:not([type=file]),.tab-section.active textarea,.tab-section.active button')).focus({preventScroll:true});
+}
+$('openImport').onclick=()=>modal(true);
+$('manageSources').onclick=()=>modal(true,true);
+$('swapSourcePanel').onclick=()=>modal(true,!$('importModal').classList.contains('manage'));
+$('closeModal').onclick=$('doneModal').onclick=()=>modal(false);
+$('importModal').addEventListener('close',()=>modalOpener?.focus({preventScroll:true}));
+$('importModal').addEventListener('click',e=>{
+  if(e.target!==$('importModal'))return;
+  const r=e.target.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal(false);
+});
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||$('iptvView').hidden)return;
+  if(e.key==='Escape'&&!$('listTools').hidden){showOptions(false);$('optionsButton').focus()}
+  if(e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    e.preventDefault();$('searchInput').focus();
+  }
+});
+document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{$('importFeedback').hidden=true;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('.tab-section').forEach(x=>x.classList.toggle('active',x.dataset.section===tab.dataset.tab));}));
 async function loadRemote(url){let res;try{const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),18000);try{res=await fetch(url,{signal:controller.signal,cache:'no-store'});}finally{clearTimeout(timer);}}catch(e){throw Error('Không tải được URL playlist. Máy chủ có thể chặn CORS, link đã hết hạn hoặc mất kết nối. Thử tải file M3U/JSON về máy rồi nhập qua “Chọn file”. ('+e.message+')');}if(!res.ok)throw Error(`Máy chủ trả về HTTP ${res.status} khi tải playlist.`);return await res.text();}
 function busy(button,promise){button.disabled=true;const old=button.textContent;button.textContent='◌ Đang xử lý...';return promise.finally(()=>{button.disabled=false;button.textContent=old;});}
 $('importUrlBtn').addEventListener('click',()=>busy($('importUrlBtn'),(async()=>{try{const url=safeUrl($('playlistUrl').value);if(!url)throw Error('Hãy nhập URL HTTP/HTTPS hợp lệ.');const mode=$('urlMode').value;const label=lastName(url);
@@ -1777,7 +1937,7 @@ $('importPasteBtn').addEventListener('click',()=>{try{const text=$('pasteContent
 async function processFile(file){if(!file)return;try{if(file.size>20*1024*1024)throw Error('File quá lớn (>20 MB). Hãy chia playlist thành nhiều phần nhỏ hơn.');const text=await file.text();const items=parseContent(text,undefined,true);addSource(file.name,items);modal(false);}catch(e){showToast(e.message,'err');}}
 $('dropZone').addEventListener('click',()=>$('fileInput').click());$('fileInput').addEventListener('change',e=>{const f=e.target.files[0];if(f)processFile(f);e.target.value='';});for(const target of [$('dropZone'),document.body]){target.addEventListener('dragover',e=>{if([...e.dataTransfer?.types||[]].includes('Files')){e.preventDefault();$('dropZone').classList.add('drag');}});target.addEventListener('dragleave',()=>$('dropZone').classList.remove('drag'));target.addEventListener('drop',e=>{if(e.dataTransfer?.files?.length){e.preventDefault();$('dropZone').classList.remove('drag');processFile(e.dataTransfer.files[0]);}});}
 $('searchInput').addEventListener('input',e=>{query=e.target.value;renderList();});$('mobileCategory').addEventListener('change',e=>chooseFilter(e.target.value));
-$('showDemo').addEventListener('click',()=>{const existing=sources.find(s=>s.origin==='streamhub:demo');if(existing){if(existing.enabled===false){modal(true);showToast('Bật nguồn Demo HLS để phát kênh mẫu.');return;}const item=channels.find(c=>c.sourceId===existing.id);if(item)selectChannel(item);return;}const src=addSource('Demo HLS',[channelObj({name:'Big Buck Bunny • Demo HLS',url:DEMO,group:'Demo / Kiểm tra'})],{origin:'streamhub:demo'});const item=channels.find(c=>c.sourceId===src.id);if(item)selectChannel(item);});
+$('showDemo').addEventListener('click',()=>{const existing=sources.find(s=>s.origin==='streamhub:demo');if(existing){if(existing.enabled===false){modal(true,true);showToast('Bật nguồn Demo HLS để phát kênh mẫu.');return;}const item=channels.find(c=>c.sourceId===existing.id);if(item)selectChannel(item);return;}const src=addSource('Demo HLS',[channelObj({name:'Big Buck Bunny • Demo HLS',url:DEMO,group:'Demo / Kiểm tra'})],{origin:'streamhub:demo'});const item=channels.find(c=>c.sourceId===src.id);if(item)selectChannel(item);});
 $('exportBtn').addEventListener('click',()=>{if(!channels.length){showToast('Chưa có kênh nào để xuất.','warn');return;}const data=channels.map(({name,url,group,logo,kind,servers})=>({name,url,group,logo,kind,servers}));const object=new Blob([JSON.stringify({channels:data},null,2)],{type:'application/json'});const url=URL.createObjectURL(object);const a=document.createElement('a');a.href=url;a.download='shun-entertainment-channels.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);showToast('Đã xuất danh sách kênh thành JSON.');});
 // Khởi động với thư viện của trình duyệt. `channels.json` trong GitHub repo là tùy chọn.
 sources=safeGet(STORAGE,[]);if(!Array.isArray(sources))sources=[];
@@ -1812,7 +1972,7 @@ async function loadGithubDefault(){
         rebuild();
         persist();
         renderAll();
-        if (previous && active === previous && $('playerCaption').textContent === 'KHÔNG PHÁT ĐƯỢC') {
+        if (previous && active === previous && $('playerCaption').textContent === 'Không phát được') {
           const updated = channels.find(channel => channel.sourceId === existing.id &&
             channel.name === previous.name && channel.group === previous.group);
           if (updated && !serversFor(updated).some(server => server.url === previous.url)) {
@@ -1835,7 +1995,7 @@ async function loadGithubDefault(){
 }
 $('refreshCatalog').addEventListener('click', () => busy($('refreshCatalog'), (async () => {
   if (await loadGithubDefault()) showToast('Đã cập nhật danh sách kênh từ GitHub.');
-  else showToast('Chưa tải được danh sách mới. Đang dùng danh sách đã lưu.', 'warn');
+  else showToast(sources.length?'Không cập nhật được. Đang dùng danh sách đã lưu.':'Chưa tải được danh sách. Kiểm tra kết nối rồi thử lại.', 'warn');
 })()));
 loadGithubDefault();
 refreshMatches();
@@ -2109,7 +2269,7 @@ function switchView(view) {
     $('trafficView').replaceChildren();
   }
   if (film && !filmLoaded) loadFilms();
-  if (iptv) pumpPreviews();
+  if (iptv) schedulePreviews();
   else window.scrollTo({top:0,behavior:'instant'});
 }
 
